@@ -100,20 +100,20 @@ export function AppointmentForm({
     setIsDuplicate(false);
 
     if (!patientName.trim() || patientName.trim().length < 2) {
-      setFieldErrors({ patientName: ["Please enter the patient's full name."] });
-      setErrorMsg("Please complete all required fields.");
+      setFieldErrors({ patientName: [t.appointmentForm.errName] });
+      setErrorMsg(t.appointmentForm.errRequired);
       return;
     }
     if (!/^[+]?[0-9\s\-()]{10,16}$/.test(phone.trim())) {
-      setFieldErrors({ phone: ["Please enter a valid 10-digit phone number."] });
-      setErrorMsg("Please enter a valid contact number.");
+      setFieldErrors({ phone: [t.appointmentForm.errPhone] });
+      setErrorMsg(t.appointmentForm.errPhone);
       return;
     }
     if (!consentContact) {
       setFieldErrors({
-        consentContact: ["Please confirm consent so reception can contact you."],
+        consentContact: [t.appointmentForm.errConsent],
       });
-      setErrorMsg("Consent to contact is required.");
+      setErrorMsg(t.appointmentForm.errConsent);
       return;
     }
 
@@ -177,8 +177,8 @@ export function AppointmentForm({
           <div>
             <h3 className="text-xl font-display font-bold text-navy-900">
               {isDuplicate
-                ? "Duplicate Request Prevented"
-                : "Appointment Request Received"}
+                ? t.appointmentForm.duplicateTitle
+                : t.appointmentForm.receivedTitle}
             </h3>
             <p className="mt-1 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 font-medium">
               {t.appointmentForm.pendingNote}
@@ -199,7 +199,7 @@ export function AppointmentForm({
           <div>
             <dt className="text-xs text-slate-500">{t.appointmentForm.statusLabel}</dt>
             <dd className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 text-amber-900 px-2.5 py-0.5 text-xs font-bold mt-0.5">
-              {t.statusLabels[receipt.status] || receipt.status}
+              {t.statusLabels[receipt.status as keyof typeof t.statusLabels] || receipt.status}
             </dd>
           </div>
           <div>
@@ -233,7 +233,7 @@ export function AppointmentForm({
             }}
             className="rounded-full bg-navy-900 hover:bg-teal-700 text-white px-5 py-2.5 text-xs font-semibold transition-colors"
           >
-            Submit Another Request
+            {t.appointmentForm.submitAnother}
           </button>
           <a
             href={`https://wa.me/919876543210?text=${encodeURIComponent(
@@ -243,7 +243,7 @@ export function AppointmentForm({
             rel="noopener noreferrer"
             className="rounded-full border border-teal-600 text-teal-800 hover:bg-teal-50 px-5 py-2.5 text-xs font-semibold transition-colors"
           >
-            Follow up on WhatsApp
+            {t.appointmentForm.followUpWa}
           </a>
         </div>
       </div>
@@ -259,10 +259,7 @@ export function AppointmentForm({
       {/* Privacy Reminder */}
       <div className="rounded-2xl bg-sky-50 border border-sky-200/80 px-4 py-3 text-xs text-sky-900 flex items-start gap-2.5">
         <ShieldAlert className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-        <span>
-          Online slot requests are reviewed by reception before confirmation.{" "}
-          <strong>Do not enter diagnoses, test results, or prescriptions.</strong>
-        </span>
+        <span>{t.appointmentForm.privacyBanner}</span>
       </div>
 
       {errorMsg && (
@@ -393,7 +390,7 @@ export function AppointmentForm({
             onChange={(e) => setDoctorSlug(e.target.value)}
             className="w-full rounded-xl bg-medical-grey border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:bg-white focus:border-cyan-500 outline-none"
           >
-            <option value="">Any available specialist</option>
+            <option value="">{t.appointmentForm.anyDoctor}</option>
             {filteredDoctors.map((d) => (
               <option key={d.id} value={d.slug}>
                 {d.fullName}

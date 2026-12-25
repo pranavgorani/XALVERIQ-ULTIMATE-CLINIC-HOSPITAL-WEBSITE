@@ -106,7 +106,7 @@ export default async function ContactPage() {
           {/* Map Embed */}
           <div className="rounded-3xl overflow-hidden border border-slate-200 bg-medical-grey shadow-sm h-64">
             <iframe
-              title="Hospital demo campus map"
+              title="Maharashtra hospital campus map"
               src={settings.mapsEmbedUrl}
               className="w-full h-full border-0"
               loading="lazy"

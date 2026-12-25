@@ -406,7 +406,7 @@ export function AdminClient({
 
           {isDemoMode && demoHint && (
             <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-[11px] text-amber-950 space-y-1.5">
-              <p className="font-bold">Showcase Demo Accounts (Local Preview Only):</p>
+              <p className="font-bold">Local Preview Accounts:</p>
               {demoHint.accounts.map((acc) => (
                 <p key={acc} className="font-mono">{acc}</p>
               ))}
@@ -540,7 +540,7 @@ export function AdminClient({
               <div className="rounded-3xl bg-white border border-slate-200 p-5">
                 <p className="text-xs text-slate-500">Care AI Mode</p>
                 <p className="text-lg font-display font-bold text-teal-700 mt-2 uppercase">
-                  {data.metrics.aiMode === "live" ? "Live LLM" : "Demo Mode"}
+                  {data.metrics.aiMode === "live" ? "Live LLM" : "Guided Mode"}
                 </p>
               </div>
             </div>
@@ -627,7 +627,7 @@ export function AdminClient({
               <form onSubmit={addDoctor} className="rounded-3xl bg-white border border-slate-200 p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
                 <div>
                   <label className="block text-[11px] font-semibold mb-1">Doctor Name</label>
-                  <input required value={newDocName} onChange={(e) => setNewDocName(e.target.value)} placeholder="Dr. Name (Demo)" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                  <input required value={newDocName} onChange={(e) => setNewDocName(e.target.value)} placeholder="Dr. Full Name" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold mb-1">Department</label>
@@ -674,7 +674,7 @@ export function AdminClient({
                     <p className="text-slate-500">{d.category} · {d.visitingHours}</p>
                   </div>
                   <span className={`px-2.5 py-0.5 rounded-full font-semibold ${d.isVerifiedLive ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
-                    {d.isVerifiedLive ? "Verified Live" : "Demo Placeholder"}
+                    {d.isVerifiedLive ? "Verified Live" : "Pending Verification"}
                   </span>
                 </div>
               ))}

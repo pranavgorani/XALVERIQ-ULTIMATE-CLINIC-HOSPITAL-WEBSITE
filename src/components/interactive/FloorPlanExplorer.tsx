@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Building2, Compass } from "lucide-react";
+import { useApp } from "@/components/providers/AppProviders";
+
+type ZoneId = "reception" | "pharmacy" | "emergency" | "lab" | "opd" | "icu" | "rooms";
 
 interface FloorZone {
-  id: string;
-  label: string;
-  level: string;
-  summary: string;
+  id: ZoneId;
   href: string;
-  cta: string;
   x: number;
   y: number;
   w: number;
@@ -19,102 +18,20 @@ interface FloorZone {
 }
 
 const ZONES: FloorZone[] = [
-  {
-    id: "reception",
-    label: "Reception & Helpdesk",
-    level: "Ground Floor · Central Atrium",
-    summary: "Patient registration, multilingual desk guidance, and appointment verification.",
-    href: "/appointments",
-    cta: "Open Appointment Desk",
-    x: 240,
-    y: 165,
-    w: 145,
-    h: 82,
-    accent: "#19c7e8",
-  },
-  {
-    id: "pharmacy",
-    label: "Pharmacy Counter",
-    level: "Ground Floor · East Wing",
-    summary: "Searchable published medicine list, composition info & printable counter QR.",
-    href: "/pharmacy",
-    cta: "Open Pharmacy Catalogue",
-    x: 400,
-    y: 165,
-    w: 155,
-    h: 82,
-    accent: "#13b8a6",
-  },
-  {
-    id: "emergency",
-    label: "Emergency & Ambulance Bay",
-    level: "Ground Floor · North Gate",
-    summary: "Step-free ambulance arrival approach & direct 108 / 112 escalation info.",
-    href: "/departments/emergency-services",
-    cta: "Emergency Details",
-    x: 70,
-    y: 165,
-    w: 155,
-    h: 82,
-    accent: "#ff5b57",
-  },
-  {
-    id: "lab",
-    label: "Diagnostic Laboratory",
-    level: "Level 1 · Lab Wing",
-    summary: "Automated pathology sample desk and Patient Desk report-ready alerts.",
-    href: "/departments/diagnostics",
-    cta: "Diagnostics Info",
-    x: 70,
-    y: 68,
-    w: 155,
-    h: 82,
-    accent: "#387bff",
-  },
-  {
-    id: "opd",
-    label: "OPD Specialist Clinics",
-    level: "Level 1 · Main Corridor",
-    summary: "13 configurable medical departments with specialist schedule discovery.",
-    href: "/departments",
-    cta: "Browse Departments",
-    x: 240,
-    y: 68,
-    w: 145,
-    h: 82,
-    accent: "#19c7e8",
-  },
-  {
-    id: "icu",
-    label: "ICU & Modular OT",
-    level: "Level 2 · Critical Wing",
-    summary: "Glass-partitioned smart ICU & modular operation theatre environment.",
-    href: "/facilities",
-    cta: "Explore Facilities",
-    x: 400,
-    y: 68,
-    w: 155,
-    h: 82,
-    accent: "#8067ff",
-  },
-  {
-    id: "rooms",
-    label: "Patient Recovery Suites",
-    level: "Level 3 · Inpatient Wing",
-    summary: "Daylit private patient rooms & step-free accessibility lounges.",
-    href: "/facilities",
-    cta: "View Inpatient Suites",
-    x: 155,
-    y: 262,
-    w: 315,
-    h: 64,
-    accent: "#ffc531",
-  },
+  { id: "reception", href: "/appointments", x: 240, y: 165, w: 145, h: 82, accent: "#19c7e8" },
+  { id: "pharmacy", href: "/pharmacy", x: 400, y: 165, w: 155, h: 82, accent: "#13b8a6" },
+  { id: "emergency", href: "/departments/emergency-services", x: 70, y: 165, w: 155, h: 82, accent: "#ff5b57" },
+  { id: "lab", href: "/departments/diagnostics", x: 70, y: 68, w: 155, h: 82, accent: "#387bff" },
+  { id: "opd", href: "/departments", x: 240, y: 68, w: 145, h: 82, accent: "#19c7e8" },
+  { id: "icu", href: "/facilities", x: 400, y: 68, w: 155, h: 82, accent: "#8067ff" },
+  { id: "rooms", href: "/facilities", x: 155, y: 262, w: 315, h: 64, accent: "#ffc531" },
 ];
 
 export function FloorPlanExplorer() {
-  const [activeId, setActiveId] = useState("reception");
+  const { t } = useApp();
+  const [activeId, setActiveId] = useState<ZoneId>("reception");
   const active = ZONES.find((z) => z.id === activeId) ?? ZONES[0];
+  const activeCopy = t.floorPlan.zones[activeId];
 
   return (
     <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xl shadow-slate-200/50">
@@ -122,28 +39,26 @@ export function FloorPlanExplorer() {
         <div>
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-700">
             <Compass className="w-4 h-4" />
-            Interactive Campus Explorer
+            {t.floorPlan.eyebrow}
           </p>
           <h3 className="mt-1 text-xl sm:text-2xl font-display font-bold text-navy-900">
-            Hospital Zone Map (Illustrative Demo)
+            {t.floorPlan.title}
           </h3>
         </div>
         <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-semibold text-amber-800">
-          Illustrative Demo Layout — Replace with approved blueprint
+          {t.floorPlan.badge}
         </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        {/* Perspective Isometric SVG Floor Plan */}
         <div className="lg:col-span-8 rounded-2xl bg-navy-900 p-4 sm:p-6 overflow-hidden border border-navy-800 medical-grid-dark">
           <div className="transition-transform duration-500">
             <svg
               viewBox="0 0 620 355"
               className="w-full h-auto"
               role="img"
-              aria-label="Illustrative interactive hospital floor plan"
+              aria-label={t.floorPlan.title}
             >
-              {/* Outer campus frame */}
               <rect
                 x="45"
                 y="40"
@@ -156,12 +71,13 @@ export function FloorPlanExplorer() {
               />
               {ZONES.map((z) => {
                 const isSelected = z.id === activeId;
+                const copy = t.floorPlan.zones[z.id];
                 return (
                   <g
                     key={z.id}
                     role="button"
                     tabIndex={0}
-                    aria-label={`Inspect ${z.label}`}
+                    aria-label={copy.label}
                     onClick={() => setActiveId(z.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -186,10 +102,10 @@ export function FloorPlanExplorer() {
                       x={z.x + 30}
                       y={z.y + 24}
                       fill="#ffffff"
-                      fontSize="12"
+                      fontSize="11.5"
                       fontWeight="700"
                     >
-                      {z.label.length > 18 ? `${z.label.slice(0, 17)}…` : z.label}
+                      {copy.label.length > 18 ? `${copy.label.slice(0, 17)}…` : copy.label}
                     </text>
                     <text
                       x={z.x + 14}
@@ -197,7 +113,7 @@ export function FloorPlanExplorer() {
                       fill="rgba(226,232,240,0.75)"
                       fontSize="10"
                     >
-                      {z.level.split("·")[0].trim()}
+                      {copy.level.split("·")[0].trim()}
                     </text>
                   </g>
                 );
@@ -206,20 +122,19 @@ export function FloorPlanExplorer() {
           </div>
         </div>
 
-        {/* Selected Zone Info Card */}
         <div className="lg:col-span-4 rounded-2xl bg-medical-grey border border-slate-200 p-6 space-y-4">
           <div className="w-11 h-11 rounded-2xl bg-navy-900 flex items-center justify-center">
             <Building2 className="w-5 h-5" style={{ color: active.accent }} />
           </div>
           <div>
             <p className="text-xs font-semibold text-teal-700 uppercase tracking-wider">
-              {active.level}
+              {activeCopy.level}
             </p>
             <h4 className="mt-1 text-xl font-display font-bold text-navy-900">
-              {active.label}
+              {activeCopy.label}
             </h4>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              {active.summary}
+              {activeCopy.summary}
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5 pt-1">
@@ -234,7 +149,7 @@ export function FloorPlanExplorer() {
                     : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
                 }`}
               >
-                {z.label.split(" ")[0]}
+                {t.floorPlan.zones[z.id].label.split(" ")[0]}
               </button>
             ))}
           </div>
@@ -242,7 +157,7 @@ export function FloorPlanExplorer() {
             href={active.href}
             className="inline-flex items-center gap-2 rounded-full bg-navy-900 hover:bg-teal-700 px-5 py-2.5 text-xs font-semibold text-white transition-colors"
           >
-            {active.cta}
+            {activeCopy.cta}
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

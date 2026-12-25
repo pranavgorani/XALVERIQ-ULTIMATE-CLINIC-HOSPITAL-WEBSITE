@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search, ShieldAlert } from "lucide-react";
 import { DoctorTiltCard } from "@/components/interactive/DoctorTiltCard";
+import { useApp } from "@/components/providers/AppProviders";
 import type { Department, Doctor } from "@/lib/types";
 
 const PAGE_SIZE = 6;
@@ -14,6 +15,7 @@ export function DoctorsClient({
   doctors: Doctor[];
   departments: Department[];
 }) {
+  const { t } = useApp();
   const [query, setQuery] = useState("");
   const [deptFilter, setDeptFilter] = useState("all");
   const [sortBy, setSortBy] = useState<"name" | "department">("name");
@@ -45,21 +47,17 @@ export function DoctorsClient({
     <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div className="space-y-3 max-w-3xl">
         <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-semibold text-teal-800">
-          Specialist Directory
+          {t.sections.doctorsEyebrow}
         </span>
         <h1 className="text-4xl sm:text-5xl font-display font-bold text-navy-900">
-          Doctors &amp; Specialists
+          {t.sections.doctorsTitle}
         </h1>
         <p className="text-base text-slate-600">
-          Search specialists by name or filter by department.
+          {t.sections.doctorsSub}
         </p>
         <div className="inline-flex items-start gap-2 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900">
           <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <span>
-            Illustrative Demo Profiles: credentials, registration numbers, experience, and
-            fees are intentionally left unverified until approved by the hospital in the
-            Admin Dashboard.
-          </span>
+          <span>{t.directories.doctorsNotice}</span>
         </div>
       </div>
 
@@ -74,7 +72,7 @@ export function DoctorsClient({
               setQuery(e.target.value);
               setPage(1);
             }}
-            placeholder="Search doctor name or speciality..."
+            placeholder={t.directories.doctorsSearch}
             aria-label="Search doctors"
             className="w-full rounded-full bg-white border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-navy-900 focus:border-cyan-500 outline-none"
           />
@@ -89,7 +87,7 @@ export function DoctorsClient({
             }}
             className="w-full rounded-full bg-white border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-cyan-500 outline-none"
           >
-            <option value="all">All Departments</option>
+            <option value="all">{t.directories.doctorsAllDepts}</option>
             {departments.map((d) => (
               <option key={d.id} value={d.slug}>
                 {d.name}
@@ -104,8 +102,8 @@ export function DoctorsClient({
             onChange={(e) => setSortBy(e.target.value as "name" | "department")}
             className="w-full rounded-full bg-white border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-cyan-500 outline-none"
           >
-            <option value="name">Sort: Name (A–Z)</option>
-            <option value="department">Sort: Department</option>
+            <option value="name">{t.directories.sortName}</option>
+            <option value="department">{t.directories.sortDept}</option>
           </select>
         </div>
       </div>
@@ -119,8 +117,7 @@ export function DoctorsClient({
         </div>
       ) : (
         <div className="rounded-3xl bg-medical-grey border border-slate-200 p-10 text-center text-sm text-slate-600">
-          No doctors match your search. Try another name or select &ldquo;All
-          Departments&rdquo;.
+          {t.directories.doctorsEmpty}
         </div>
       )}
 

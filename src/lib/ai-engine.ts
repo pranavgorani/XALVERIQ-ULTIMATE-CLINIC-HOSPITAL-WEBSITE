@@ -123,7 +123,7 @@ function groundedDemoReply(message: string, db: DatabaseSchema, locale: Locale):
       ? relatedDocs.map((d) => `${d.fullName} (${d.consultationHours})`).join("; ")
       : "Specialist schedule awaiting hospital confirmation.";
     return {
-      reply: `**${matchedDept.name}** (${matchedDept.category}):\n${matchedDept.shortDescription}\n\n• **Visiting hours:** ${matchedDept.visitingHours}\n• **Extension:** ${matchedDept.contactExtension}\n• **Listed doctors:** ${docList}\n\n*(Demo mode — verify final schedules with reception.)*`,
+      reply: `**${matchedDept.name}** (${matchedDept.category}):\n${matchedDept.shortDescription}\n\n• **Visiting hours:** ${matchedDept.visitingHours}\n• **Extension:** ${matchedDept.contactExtension}\n• **Listed doctors:** ${docList}\n\n*(Please verify final schedules with reception.)*`,
       mode: "demo",
       safetyFlag: "none",
       suggestedLinks: [
@@ -142,7 +142,7 @@ function groundedDemoReply(message: string, db: DatabaseSchema, locale: Locale):
       .map((d) => `• ${d.fullName} — ${d.departmentName} (${d.consultationHours})`)
       .join("\n");
     return {
-      reply: `Here are sample specialist profiles configured in the showcase:\n${list}\n\nYou can search by name or filter by speciality on the Doctors page. *(All profiles are illustrative demo entries awaiting hospital verification.)*`,
+      reply: `Here are specialist profiles currently listed:\n${list}\n\nYou can search by name or filter by speciality on the Doctors page. *(Verify final credentials and schedules with reception.)*`,
       mode: "demo",
       safetyFlag: "none",
       suggestedLinks: [
@@ -231,7 +231,7 @@ function groundedDemoReply(message: string, db: DatabaseSchema, locale: Locale):
         ? faqHit.answerMr
         : faqHit.answer;
     return {
-      reply: `**${faqHit.question}**\n${answer}\n\n*(Source: Approved FAQ · Demo AI Mode)*`,
+      reply: `**${faqHit.question}**\n${answer}\n\n*(Source: Approved FAQ)*`,
       mode: "demo",
       safetyFlag: "none",
       suggestedLinks: [{ label: "View All FAQs", href: "/#faq" }],
@@ -242,10 +242,10 @@ function groundedDemoReply(message: string, db: DatabaseSchema, locale: Locale):
   // Default helpful navigation response
   const greeting =
     locale === "hi"
-      ? "नमस्ते! मैं **XALVERIQ Care AI** (डेमो मोड) हूँ।"
+      ? "नमस्ते! मैं **XALVERIQ Care AI** हूँ।"
       : locale === "mr"
-      ? "नमस्कार! मी **XALVERIQ Care AI** (डेमो मोड) आहे."
-      : "Hello! I'm **XALVERIQ Care AI** (Demo Mode — no live LLM key connected).";
+      ? "नमस्कार! मी **XALVERIQ Care AI** आहे."
+      : "Hello! I'm **XALVERIQ Care AI**.";
 
   return {
     reply: `${greeting}\n\nI can help you explore **13 medical departments**, find **doctor consultation schedules**, request an **appointment**, check **pharmacy availability**, or share **hospital contact details**. I never diagnose or prescribe medicines.\n\nTry asking: *"Tell me about Cardiology"*, *"How do I book an appointment?"*, or *"Check Pharmacy availability"*.`,

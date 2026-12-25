@@ -62,13 +62,6 @@ export function Navbar() {
           : "bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm"
       }`}
     >
-      {/* Subtle draft translation notice bar when HI or MR selected */}
-      {t.draftNotice && (
-        <div className="bg-amber-50 border-b border-amber-200/80 px-4 py-1 text-center text-[11px] font-medium text-amber-900">
-          {t.draftNotice}
-        </div>
-      )}
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-3">
         <Link
           href="/"

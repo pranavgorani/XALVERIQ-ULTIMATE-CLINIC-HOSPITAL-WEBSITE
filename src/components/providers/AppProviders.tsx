@@ -33,6 +33,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       if (savedLocale === "en" || savedLocale === "hi" || savedLocale === "mr") {
         setLocaleState(savedLocale);
         document.documentElement.lang = savedLocale;
+        document.title = TRANSLATIONS[savedLocale].meta.title;
       }
       const savedMotion = localStorage.getItem("xvq_reduce_motion");
       const osReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -69,6 +70,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const setLocale = (next: Locale) => {
     setLocaleState(next);
     document.documentElement.lang = next;
+    document.title = TRANSLATIONS[next].meta.title;
     try {
       localStorage.setItem("xvq_locale", next);
     } catch {

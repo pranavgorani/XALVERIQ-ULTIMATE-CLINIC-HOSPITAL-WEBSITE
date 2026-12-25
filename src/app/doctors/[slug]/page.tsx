@@ -53,7 +53,7 @@ export default async function DoctorDetailPage({
             </Link>
             {doctor.isDemoProfile && (
               <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                Illustrative Demo Profile
+                Verification Pending
               </span>
             )}
           </div>

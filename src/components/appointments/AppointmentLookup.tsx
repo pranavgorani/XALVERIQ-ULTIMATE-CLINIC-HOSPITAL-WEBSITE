@@ -65,11 +65,10 @@ export function AppointmentLookup() {
     >
       <div>
         <h2 className="text-2xl font-display font-bold text-navy-900">
-          Check Status, Reschedule or Cancel
+          {t.lookup.title}
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 mt-1">
-          Verify using your reference number and the last 4 digits of the phone number
-          used during submission. No personal details are placed in URLs.
+          {t.lookup.subtitle}
         </p>
       </div>
 
@@ -84,7 +83,7 @@ export function AppointmentLookup() {
           type="text"
           value={referenceNumber}
           onChange={(e) => setReferenceNumber(e.target.value)}
-          placeholder="Reference e.g. XVQ-2026-DEMO01"
+          placeholder={t.lookup.refPlaceholder}
           aria-label="Appointment reference number"
           required
           className="sm:col-span-6 rounded-xl bg-medical-grey border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-navy-900 focus:bg-white focus:border-cyan-500 outline-none"
@@ -93,7 +92,7 @@ export function AppointmentLookup() {
           type="text"
           value={phoneLast4}
           onChange={(e) => setPhoneLast4(e.target.value.replace(/\D/g, "").slice(0, 4))}
-          placeholder="Last 4 digits (e.g. 0001)"
+          placeholder={t.lookup.last4Placeholder}
           aria-label="Last 4 digits of phone number"
           maxLength={4}
           required
@@ -105,7 +104,7 @@ export function AppointmentLookup() {
           className="sm:col-span-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-navy-900 hover:bg-teal-700 text-white px-4 py-2.5 text-xs font-bold transition-colors disabled:opacity-60"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-          Check Status
+          {t.lookup.checkBtn}
         </button>
       </form>
 
@@ -128,13 +127,13 @@ export function AppointmentLookup() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono font-bold text-navy-900">{result.referenceNumber}</span>
             <span className="rounded-full bg-amber-100 text-amber-900 px-3 py-1 text-xs font-bold">
-              {t.statusLabels[result.status] || result.status}
+              {t.statusLabels[result.status as keyof typeof t.statusLabels] || result.status}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
             <p><strong>Department:</strong> {result.departmentName}</p>
             <p><strong>Doctor:</strong> {result.doctorName}</p>
-            <p><strong>Requested Slot:</strong> {result.preferredDate} · {result.preferredTime}</p>
+            <p><strong>{t.lookup.requestedSlot}:</strong> {result.preferredDate} · {result.preferredTime}</p>
             <p><strong>Branch:</strong> {result.branchName}</p>
           </div>
 
@@ -142,7 +141,7 @@ export function AppointmentLookup() {
             <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end gap-3">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                  New Date
+                  {t.lookup.newDate}
                 </label>
                 <input
                   type="date"
@@ -154,7 +153,7 @@ export function AppointmentLookup() {
               </div>
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                  New Time
+                  {t.lookup.newTime}
                 </label>
                 <select
                   value={newTime}
@@ -174,7 +173,7 @@ export function AppointmentLookup() {
                 onClick={() => runAction("reschedule")}
                 className="rounded-full bg-teal-700 hover:bg-teal-600 text-white px-4 py-2 text-xs font-semibold disabled:opacity-50"
               >
-                Request Reschedule
+                {t.lookup.rescheduleBtn}
               </button>
               <button
                 type="button"
@@ -182,7 +181,7 @@ export function AppointmentLookup() {
                 onClick={() => runAction("cancel")}
                 className="rounded-full border border-rose-300 text-rose-700 hover:bg-rose-50 px-4 py-2 text-xs font-semibold"
               >
-                Cancel Request
+                {t.lookup.cancelBtn}
               </button>
             </div>
           )}

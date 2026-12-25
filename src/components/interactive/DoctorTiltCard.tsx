@@ -8,7 +8,7 @@ import { useApp } from "@/components/providers/AppProviders";
 import type { Doctor } from "@/lib/types";
 
 export function DoctorTiltCard({ doctor }: { doctor: Doctor }) {
-  const { reduceMotion } = useApp();
+  const { reduceMotion, t } = useApp();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -46,7 +46,7 @@ export function DoctorTiltCard({ doctor }: { doctor: Doctor }) {
           </span>
           {doctor.isDemoProfile && (
             <span className="rounded-full bg-amber-400/90 px-2.5 py-1 text-[10px] font-bold text-navy-950">
-              Demo Profile
+              {t.doctorCard.illustrativeBadge}
             </span>
           )}
         </div>
@@ -76,14 +76,14 @@ export function DoctorTiltCard({ doctor }: { doctor: Doctor }) {
             className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-navy-900 hover:bg-teal-700 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors"
           >
             <CalendarCheck className="w-3.5 h-3.5" />
-            Book Slot
+            {t.doctorCard.bookSlot}
           </Link>
           <Link
             href={`/doctors/${doctor.slug}`}
             aria-label={`View profile for ${doctor.fullName}`}
             className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 hover:border-cyan-400 hover:text-teal-700 px-3.5 py-2.5 text-xs font-semibold text-navy-800 transition-colors"
           >
-            Profile
+            {t.doctorCard.profile}
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

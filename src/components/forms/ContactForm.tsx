@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { useApp } from "@/components/providers/AppProviders";
 
 export function ContactForm() {
+  const { t } = useApp();
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -19,7 +21,7 @@ export function ContactForm() {
     e.preventDefault();
     setError("");
     if (!consentContact) {
-      setError("Please confirm consent so our team can respond.");
+      setError(t.contactPage.errConsent);
       return;
     }
     setLoading(true);
@@ -39,12 +41,12 @@ export function ContactForm() {
       });
       const data = await res.json();
       if (!res.ok && res.status !== 409) {
-        setError(data.error || "Could not send enquiry.");
+        setError(data.error || t.contactPage.errNetwork);
         return;
       }
       setRefNo(data.referenceNumber || "ENQ-RECEIVED");
     } catch {
-      setError("Network error while sending enquiry.");
+      setError(t.contactPage.errNetwork);
     } finally {
       setLoading(false);
     }
@@ -58,11 +60,10 @@ export function ContactForm() {
       >
         <CheckCircle2 className="w-8 h-8 text-teal-600" />
         <h3 className="text-xl font-display font-bold text-navy-900">
-          Enquiry Received
+          {t.contactPage.receivedTitle}
         </h3>
         <p className="text-sm text-slate-600">
-          Reference: <strong className="font-mono text-navy-900">{refNo}</strong>. Our
-          team will respond during working hours.
+          {t.contactPage.receivedRef}: <strong className="font-mono text-navy-900">{refNo}</strong>. {t.contactPage.receivedTail}
         </p>
         <button
           type="button"
@@ -74,7 +75,7 @@ export function ContactForm() {
           }}
           className="rounded-full bg-navy-900 text-white px-5 py-2 text-xs font-semibold"
         >
-          Send Another Enquiry
+          {t.contactPage.sendAnother}
         </button>
       </div>
     );
@@ -86,7 +87,7 @@ export function ContactForm() {
       className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xl shadow-slate-200/50 space-y-4"
     >
       <h2 className="text-2xl font-display font-bold text-navy-900">
-        Send a Message
+        {t.contactPage.formTitle}
       </h2>
       {error && (
         <div role="alert" className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-800 flex items-center gap-2">
@@ -100,7 +101,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="c-name" className="block text-xs font-semibold text-navy-900 mb-1">
-            Full Name *
+            {t.contactPage.fullName}
           </label>
           <input
             id="c-name"
@@ -112,7 +113,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="c-phone" className="block text-xs font-semibold text-navy-900 mb-1">
-            Phone / WhatsApp *
+            {t.contactPage.phoneLabel}
           </label>
           <input
             id="c-phone"
@@ -127,7 +128,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="c-email" className="block text-xs font-semibold text-navy-900 mb-1">
-            Email (optional)
+            {t.contactPage.emailLabel}
           </label>
           <input
             id="c-email"
@@ -139,7 +140,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="c-subject" className="block text-xs font-semibold text-navy-900 mb-1">
-            Subject
+            {t.contactPage.subject}
           </label>
           <select
             id="c-subject"
@@ -147,16 +148,16 @@ export function ContactForm() {
             onChange={(e) => setSubject(e.target.value)}
             className="w-full rounded-xl bg-medical-grey border border-slate-300 px-3.5 py-2.5 text-sm focus:bg-white focus:border-cyan-500 outline-none"
           >
-            <option>General Hospital Enquiry</option>
-            <option>Pharmacy Discovery Demo</option>
-            <option>Hospital Website Quote</option>
-            <option>Feedback / Accessibility</option>
+            <option value="General Hospital Enquiry">{t.contactPage.subjectGeneral}</option>
+            <option value="Pharmacy Discovery Enquiry">{t.contactPage.subjectPharmacy}</option>
+            <option value="Hospital Website Quote">{t.contactPage.subjectQuote}</option>
+            <option value="Feedback / Accessibility">{t.contactPage.subjectFeedback}</option>
           </select>
         </div>
       </div>
       <div>
         <label htmlFor="c-message" className="block text-xs font-semibold text-navy-900 mb-1">
-          Message * (Do not share medical reports or prescriptions)
+          {t.contactPage.message}
         </label>
         <textarea
           id="c-message"
@@ -175,7 +176,7 @@ export function ContactForm() {
           onChange={(e) => setConsentContact(e.target.checked)}
           className="mt-0.5 rounded border-slate-300"
         />
-        <span>I agree to be contacted regarding this non-clinical enquiry. *</span>
+        <span>{t.contactPage.consent}</span>
       </label>
       <button
         type="submit"
@@ -183,7 +184,7 @@ export function ContactForm() {
         className="inline-flex items-center gap-2 rounded-full bg-navy-900 hover:bg-teal-700 text-white px-6 py-3 text-sm font-bold transition-colors disabled:opacity-60"
       >
         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-        Send Enquiry
+        {t.contactPage.sendBtn}
       </button>
     </form>
   );

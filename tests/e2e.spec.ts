@@ -25,16 +25,19 @@ test.describe("XALVERIQ Clinic & Hospital E2E Suite", () => {
     expect(realErrors).toEqual([]);
   });
 
-  test("Language switcher updates UI to Hindi and Marathi with draft notice", async ({ page }) => {
+  test("Language switcher updates UI to Hindi and Marathi and persists selection", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: /Switch language/i }).click();
     await page.getByRole("option", { name: "हिन्दी" }).click();
-    await expect(page.getByText("मशीन-अनूदित ड्राफ़्ट")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /स्वास्थ्य सेवा/i })).toBeVisible();
+    await expect(page.getByText("चिकित्सा विभाग एवं विशेषताएँ")).toBeVisible();
+    await page.reload();
     await expect(page.getByRole("heading", { name: /स्वास्थ्य सेवा/i })).toBeVisible();
 
     await page.getByRole("button", { name: /Switch language/i }).click();
     await page.getByRole("option", { name: "मराठी" }).click();
-    await expect(page.getByText("मशीन-अनुवादित मसुदा")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /आरोग्यसेवा/i })).toBeVisible();
+    await expect(page.getByText("संपर्क आणि ठिकाण")).toBeVisible();
   });
 
   test("Departments listing and detail navigation work", async ({ page }) => {
@@ -48,7 +51,7 @@ test.describe("XALVERIQ Clinic & Hospital E2E Suite", () => {
   test("Doctors search, filter, and profile page work", async ({ page }) => {
     await page.goto("/doctors");
     await page.getByLabel("Search doctors").fill("Meera");
-    await expect(page.getByText("Dr. Meera Kulkarni (Demo Profile)")).toBeVisible();
+    await expect(page.getByText("Dr. Meera Kulkarni")).toBeVisible();
     await page.getByRole("link", { name: /View profile for Dr\. Meera Kulkarni/i }).click();
     await expect(page).toHaveURL(/\/doctors\/dr-meera-kulkarni-demo/);
     await expect(page.getByRole("link", { name: /Request Appointment/i })).toBeVisible();

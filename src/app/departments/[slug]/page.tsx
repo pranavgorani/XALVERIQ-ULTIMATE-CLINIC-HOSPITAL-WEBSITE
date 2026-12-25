@@ -44,7 +44,7 @@ export default async function DepartmentDetailPage({
             </span>
             {!dept.isVerifiedLive && (
               <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800">
-                Configurable Demo Content — Confirm Availability
+                Configurable Profile — Confirm Availability
               </span>
             )}
           </div>

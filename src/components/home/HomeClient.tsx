@@ -179,7 +179,7 @@ export function HomeClient({ data }: { data: HomeData }) {
             </div>
 
             <p className="text-[11px] text-slate-400 pt-1">
-              {t.hero.fallbackNote} · Connected with{" "}
+              {t.hero.fallbackNote}{" "}
               <a
                 href="https://xalveriq.vercel.app/"
                 target="_blank"
@@ -210,34 +210,30 @@ export function HomeClient({ data }: { data: HomeData }) {
             </div>
             <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-4 glass-light rounded-2xl p-4 shadow-xl max-w-[260px]">
               <p className="text-xs font-semibold text-teal-700 uppercase tracking-wider">
-                XALVERIQ Brand Ecosystem
+                {t.intro.ecosystemLabel}
               </p>
               <p className="mt-1 text-xs text-navy-900 leading-relaxed">
-                Consistent design DNA linking Xalveriq Main, Pharmacy Discovery, and
-                Clinic &amp; Hospital patient platforms.
+                {t.intro.ecosystemText}
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-6 space-y-5">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-              Welcome to Smarter Care
+              {t.intro.eyebrow}
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-navy-900 tracking-tight">
-              A Calm, Modern Digital Front Door for Patients &amp; Families.
+              {t.intro.title}
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Designed under the <strong>XALVERIQ</strong> brand, this platform unites
-              modern hospital presentation, structured department discovery, verified
-              doctor scheduling, reception-backed appointment enquiries, integrated
-              Pharmacy Discovery, and privacy-first Care AI.
+              {t.intro.body}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {[
-                { label: "Zero fake accreditations or invented credentials", icon: ShieldCheck },
-                { label: "Reception-verified appointment confirmations", icon: CheckCircle2 },
-                { label: "Privacy-first — no patient records in enquiry forms", icon: HeartHandshake },
-                { label: "Built for speed, 60+ FPS & WebGL fallback", icon: Zap },
+                { label: t.intro.point1, icon: ShieldCheck },
+                { label: t.intro.point2, icon: CheckCircle2 },
+                { label: t.intro.point3, icon: HeartHandshake },
+                { label: t.intro.point4, icon: Zap },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -256,7 +252,7 @@ export function HomeClient({ data }: { data: HomeData }) {
                 href="/about"
                 className="inline-flex items-center gap-2 rounded-full bg-navy-900 hover:bg-teal-700 text-white px-5 py-2.5 text-xs font-semibold transition-colors"
               >
-                Explore Our Philosophy
+                {t.intro.ctaPrimary}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <a
@@ -265,7 +261,7 @@ export function HomeClient({ data }: { data: HomeData }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 hover:border-teal-600 px-5 py-2.5 text-xs font-semibold text-navy-800 transition-colors"
               >
-                Xalveriq Pharmacy Solutions ↗
+                {t.intro.ctaSecondary}
               </a>
             </div>
           </div>
@@ -280,7 +276,7 @@ export function HomeClient({ data }: { data: HomeData }) {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-                13 Configurable Departments
+                {t.sections.specialitiesEyebrow}
               </span>
               <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-navy-900">
                 {t.sections.specialitiesTitle}
@@ -342,7 +338,7 @@ export function HomeClient({ data }: { data: HomeData }) {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-                Specialist Directory
+                {t.sections.doctorsEyebrow}
               </span>
               <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-navy-900">
                 {t.sections.doctorsTitle}
@@ -355,7 +351,7 @@ export function HomeClient({ data }: { data: HomeData }) {
               href="/doctors"
               className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-navy-900"
             >
-              Browse Full Directory
+              {t.sections.doctorsBrowseAll}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -381,7 +377,7 @@ export function HomeClient({ data }: { data: HomeData }) {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-                Infrastructure
+                {t.sections.facilitiesEyebrow}
               </span>
               <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-navy-900">
                 {t.sections.facilitiesTitle}
@@ -394,7 +390,7 @@ export function HomeClient({ data }: { data: HomeData }) {
               href="/facilities"
               className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-navy-900"
             >
-              Explore All Facilities
+              {t.sections.facilitiesBrowseAll}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -443,42 +439,26 @@ export function HomeClient({ data }: { data: HomeData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-              Built for Trust &amp; Clarity
+              {t.sections.journeyEyebrow}
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-navy-900">
-              Patient Experience Journey
+              {t.sections.journeyTitle}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              {
-                step: "01",
-                title: "Discover & Verify",
-                desc: "Browse configurable departments, consultation days, and facilities in English, Hindi, or Marathi.",
-              },
-              {
-                step: "02",
-                title: "Request a Slot",
-                desc: "Submit a quick non-sensitive appointment request and get an instant unique reference number.",
-              },
-              {
-                step: "03",
-                title: "Reception Confirms",
-                desc: "Front desk reviews live doctor availability and confirms your slot via phone or WhatsApp.",
-              },
-              {
-                step: "04",
-                title: "Pharmacy & Follow-up",
-                desc: "Check published medicine availability before visiting the counter via search or QR poster.",
-              },
+              { step: "01", title: t.sections.journey1Title, desc: t.sections.journey1Desc },
+              { step: "02", title: t.sections.journey2Title, desc: t.sections.journey2Desc },
+              { step: "03", title: t.sections.journey3Title, desc: t.sections.journey3Desc },
+              { step: "04", title: t.sections.journey4Title, desc: t.sections.journey4Desc },
             ].map((j) => (
               <div
                 key={j.step}
                 className="rounded-3xl bg-medical-grey border border-slate-200 p-6 hover:border-cyan-400/60 transition-colors"
               >
                 <span className="font-mono text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">
-                  Step {j.step}
+                  {t.sections.journeyStep} {j.step}
                 </span>
                 <h3 className="mt-4 text-lg font-display font-bold text-navy-900">
                   {j.title}
@@ -500,7 +480,7 @@ export function HomeClient({ data }: { data: HomeData }) {
           <div className="lg:col-span-5 space-y-5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-400/20 border border-teal-300/40 px-3 py-1 text-xs font-semibold text-teal-200">
               <Pill className="w-3.5 h-3.5" />
-              Powered by Xalveriq Pharmacy Discovery
+              {t.sections.pharmacyEyebrow}
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
               {t.sections.pharmacyTitle}
@@ -511,15 +491,15 @@ export function HomeClient({ data }: { data: HomeData }) {
             <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-                Drug licence &amp; registered pharmacist disclosure fields
+                {t.sections.pharmacyBullet1}
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-                Hospital PTR / PTC price readiness with approval versioning
+                {t.sections.pharmacyBullet2}
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-300 shrink-0" />
-                No online medicine sales, Rx uploads, or dosage advice
+                {t.sections.pharmacyBullet3}
               </li>
             </ul>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -527,7 +507,7 @@ export function HomeClient({ data }: { data: HomeData }) {
                 href="/pharmacy"
                 className="inline-flex items-center gap-2 rounded-full bg-teal-400 hover:bg-teal-300 text-navy-950 px-5 py-3 text-xs font-bold transition-colors"
               >
-                Open Full Catalogue
+                {t.sections.pharmacyCta}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
@@ -535,7 +515,7 @@ export function HomeClient({ data }: { data: HomeData }) {
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 hover:bg-white/10 text-white px-5 py-3 text-xs font-semibold transition-colors"
               >
                 <QrCode className="w-4 h-4" />
-                Counter QR Poster
+                {t.sections.pharmacyQrCta}
               </Link>
             </div>
           </div>
@@ -548,7 +528,7 @@ export function HomeClient({ data }: { data: HomeData }) {
                 type="search"
                 value={pharmacyQuery}
                 onChange={(e) => setPharmacyQuery(e.target.value)}
-                placeholder="Search sample medicine or active composition..."
+                placeholder={t.sections.pharmacySearchPlaceholder}
                 aria-label="Preview pharmacy search"
                 className="w-full rounded-full bg-navy-950/70 border border-white/20 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 outline-none"
               />
@@ -584,13 +564,12 @@ export function HomeClient({ data }: { data: HomeData }) {
               ))}
               {previewMedicines.length === 0 && (
                 <p className="text-xs text-slate-300 col-span-2 py-4 text-center">
-                  No sample medicine matched &ldquo;{pharmacyQuery}&rdquo;.
+                  {t.sections.pharmacyNoMatch}
                 </p>
               )}
             </div>
             <p className="text-[11px] text-amber-200/80">
-              Fictional demonstration stock list. Confirm availability with the pharmacy
-              counter before visiting.
+              {t.sections.pharmacyNotice}
             </p>
           </div>
         </div>
@@ -603,7 +582,7 @@ export function HomeClient({ data }: { data: HomeData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-              Patient Desk
+              {t.sections.appointmentEyebrow}
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-navy-900">
               {t.sections.appointmentTitle}
@@ -615,12 +594,11 @@ export function HomeClient({ data }: { data: HomeData }) {
               <div className="flex items-center gap-2.5 text-cyan-300">
                 <Bot className="w-5 h-5" />
                 <span className="text-sm font-display font-bold">
-                  Need guidance picking a department?
+                  {t.sections.appointmentAiTitle}
                 </span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Tap the floating <strong>Care AI</strong> orb in the bottom-right corner
-                for safe, approved-knowledge navigation or call our reception desk.
+                {t.sections.appointmentAiText}
               </p>
               <a
                 href={`tel:${data.settings.primaryPhone.replace(/\s/g, "")}`}
@@ -634,7 +612,7 @@ export function HomeClient({ data }: { data: HomeData }) {
               href="/appointments#status-lookup"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline"
             >
-              Already requested? Check status by reference number →
+              {t.sections.appointmentStatusLink}
             </Link>
           </div>
 
@@ -656,16 +634,13 @@ export function HomeClient({ data }: { data: HomeData }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-700">
             <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
-            Trust &amp; Honesty Standard
+            {t.sections.trustBadge}
           </span>
           <h2 className="text-2xl font-display font-bold text-navy-900">
-            Verified Patient Feedback Only
+            {t.sections.trustTitle}
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            In keeping with Xalveriq’s healthcare authenticity guidelines, fabricated
-            patient testimonials, star ratings, and unverified accreditation badges are
-            intentionally omitted. Genuine patient reviews appear here once approved and
-            supplied by the onboarded hospital.
+            {t.sections.trustBody}
           </p>
         </div>
       </section>
@@ -677,7 +652,7 @@ export function HomeClient({ data }: { data: HomeData }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-              Helpful Answers
+              {t.sections.faqEyebrow}
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-navy-900">
               {t.sections.faqTitle}
@@ -740,7 +715,7 @@ export function HomeClient({ data }: { data: HomeData }) {
           <div className="rounded-3xl bg-medical-grey border border-slate-200 p-6 flex items-start gap-4">
             <MapPin className="w-6 h-6 text-teal-700 shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-display font-bold text-navy-900">Location</h3>
+              <h3 className="font-display font-bold text-navy-900">{t.sections.locationLabel}</h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 {data.settings.address}, {data.settings.cityState}
               </p>
@@ -750,26 +725,26 @@ export function HomeClient({ data }: { data: HomeData }) {
                 rel="noopener noreferrer"
                 className="mt-2 inline-block text-xs font-semibold text-teal-700 hover:underline"
               >
-                Open Directions ↗
+                {t.sections.directionsLink}
               </a>
             </div>
           </div>
           <div className="rounded-3xl bg-medical-grey border border-slate-200 p-6 flex items-start gap-4">
             <Clock className="w-6 h-6 text-cyan-600 shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-display font-bold text-navy-900">Opening Hours</h3>
+              <h3 className="font-display font-bold text-navy-900">{t.sections.hoursLabel}</h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 {data.settings.openingHours}
               </p>
               <p className="mt-2 text-xs text-slate-500">
-                Verify live emergency status before visiting.
+                {t.sections.hoursNote}
               </p>
             </div>
           </div>
           <div className="rounded-3xl bg-medical-grey border border-slate-200 p-6 flex items-start gap-4">
             <Phone className="w-6 h-6 text-electric-500 shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-display font-bold text-navy-900">Direct Desk</h3>
+              <h3 className="font-display font-bold text-navy-900">{t.sections.directDeskLabel}</h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 <a href={`tel:${data.settings.primaryPhone.replace(/\s/g, "")}`} className="hover:text-teal-700 font-medium">
                   {data.settings.primaryPhone}
@@ -784,7 +759,7 @@ export function HomeClient({ data }: { data: HomeData }) {
                 )}
               </p>
               <Link href="/contact" className="mt-2 inline-block text-xs font-semibold text-teal-700 hover:underline">
-                Send Enquiry →
+                {t.sections.sendEnquiryLink}
               </Link>
             </div>
           </div>

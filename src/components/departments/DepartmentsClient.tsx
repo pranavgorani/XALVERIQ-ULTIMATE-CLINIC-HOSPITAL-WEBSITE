@@ -39,15 +39,14 @@ export function DepartmentsClient({ departments }: { departments: Department[] }
     <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       <div className="space-y-3 max-w-3xl">
         <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-semibold text-teal-800">
-          {departments.length} Configurable Specialities
+          {departments.length} {t.directories.departmentsBadge}
         </span>
         <h1 className="text-4xl sm:text-5xl font-display font-bold text-navy-900">
           {t.sections.specialitiesTitle}
         </h1>
         <p className="text-base text-slate-600">{t.sections.specialitiesSub}</p>
         <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 inline-block">
-          Department offerings below are configurable showcase profiles. Confirm live
-          availability with the hospital before scheduling.
+          {t.directories.departmentsNotice}
         </p>
       </div>
 
@@ -59,7 +58,7 @@ export function DepartmentsClient({ departments }: { departments: Department[] }
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search department or service..."
+            placeholder={t.directories.departmentsSearch}
             aria-label="Search departments"
             className="w-full rounded-full bg-medical-grey border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-navy-900 focus:bg-white focus:border-cyan-500 outline-none"
           />
@@ -76,7 +75,7 @@ export function DepartmentsClient({ departments }: { departments: Department[] }
                   : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
               }`}
             >
-              {c}
+              {c === "All" ? t.directories.allCategories : c}
             </button>
           ))}
         </div>
@@ -112,7 +111,7 @@ export function DepartmentsClient({ departments }: { departments: Department[] }
                 <span>{d.visitingHours}</span>
               </p>
               <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-teal-700">
-                View Department Details
+                {t.directories.viewDeptDetails}
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </span>
             </Link>
@@ -122,7 +121,7 @@ export function DepartmentsClient({ departments }: { departments: Department[] }
 
       {filtered.length === 0 && (
         <div className="text-center py-12 rounded-3xl bg-medical-grey border border-slate-200 text-sm text-slate-600">
-          No departments match your filter. Try clearing the search box.
+          {t.directories.departmentsEmpty}
         </div>
       )}
 

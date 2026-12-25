@@ -3,34 +3,37 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Info } from "lucide-react";
+import { useApp } from "@/components/providers/AppProviders";
 import type { Department } from "@/lib/types";
 
 interface RegionDef {
   id: NonNullable<Department["bodyRegion"]>;
-  label: string;
   cx: number;
   cy: number;
-  note: string;
 }
 
 const REGIONS: RegionDef[] = [
-  { id: "head", label: "Brain & Nerves", cx: 150, cy: 52, note: "Neurology evaluations & headache clinics." },
-  { id: "eyes", label: "Eyes & Vision", cx: 136, cy: 68, note: "Ophthalmology & vision screening." },
-  { id: "ent", label: "Ear, Nose & Throat", cx: 167, cy: 76, note: "ENT specialist consultations." },
-  { id: "dental", label: "Dental & Oral Care", cx: 150, cy: 90, note: "Family dentistry & aligners." },
-  { id: "chest", label: "Heart & Chest", cx: 150, cy: 162, note: "Cardiology & heart screening." },
-  { id: "abdomen", label: "Abdomen & Women's Care", cx: 150, cy: 232, note: "General Surgery & Gynaecology." },
-  { id: "joints", label: "Bones & Joints", cx: 112, cy: 315, note: "Orthopaedics, spine & mobility." },
-  { id: "skin", label: "Skin & Hair", cx: 204, cy: 198, note: "Dermatology & allergy OPD." },
-  { id: "general", label: "Primary & Diagnostics", cx: 186, cy: 365, note: "General Medicine, Lab & Emergency." },
+  { id: "head", cx: 150, cy: 52 },
+  { id: "eyes", cx: 136, cy: 68 },
+  { id: "ent", cx: 167, cy: 76 },
+  { id: "dental", cx: 150, cy: 90 },
+  { id: "chest", cx: 150, cy: 162 },
+  { id: "abdomen", cx: 150, cy: 232 },
+  { id: "joints", cx: 112, cy: 315 },
+  { id: "skin", cx: 204, cy: 198 },
+  { id: "general", cx: 186, cy: 365 },
 ];
 
 export function BodyAnatomyExplorer({ departments }: { departments: Department[] }) {
+  const { locale, t } = useApp();
   const [activeId, setActiveId] = useState<RegionDef["id"]>("chest");
   const activeRegion = REGIONS.find((r) => r.id === activeId) ?? REGIONS[4];
+  const activeCopy = t.anatomy.regions[activeId];
   const matchedDepts = departments.filter(
     (d) => d.bodyRegion === activeId || (activeId === "general" && !d.bodyRegion)
   );
+  const deptName = (d: Department) =>
+    locale === "hi" && d.nameHi ? d.nameHi : locale === "mr" && d.nameMr ? d.nameMr : d.name;
 
   return (
     <div className="rounded-3xl bg-navy-900 text-white border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl">
@@ -69,7 +72,7 @@ export function BodyAnatomyExplorer({ departments }: { departments: Department[]
                     key={region.id}
                     role="button"
                     tabIndex={0}
-                    aria-label={`Select ${region.label}`}
+                    aria-label={t.anatomy.regions[region.id].label}
                     onClick={() => setActiveId(region.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -100,7 +103,7 @@ export function BodyAnatomyExplorer({ departments }: { departments: Department[]
           </div>
           <p className="mt-3 text-[11px] text-slate-400 flex items-center gap-1.5 text-center">
             <Info className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            Educational navigation feature only — not a diagnostic tool.
+            {t.anatomy.disclaimer}
           </p>
         </div>
 
@@ -108,12 +111,12 @@ export function BodyAnatomyExplorer({ departments }: { departments: Department[]
         <div className="lg:col-span-7 space-y-6">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/15 border border-cyan-400/30 px-3 py-1 text-xs font-semibold text-cyan-300">
-              Interactive Body Guide
+              {t.anatomy.badge}
             </span>
             <h3 className="mt-3 text-2xl sm:text-3xl font-display font-bold text-white">
-              {activeRegion.label}
+              {activeCopy.label}
             </h3>
-            <p className="mt-2 text-sm text-slate-300">{activeRegion.note}</p>
+            <p className="mt-2 text-sm text-slate-300">{activeCopy.note}</p>
           </div>
 
           {/* Quick Region Pills for Touch/Keyboard Accessibility */}
@@ -129,7 +132,7 @@ export function BodyAnatomyExplorer({ departments }: { departments: Department[]
                     : "bg-white/5 text-slate-200 border-white/15 hover:bg-white/10"
                 }`}
               >
-                {r.label}
+                {t.anatomy.regions[r.id].label}
               </button>
             ))}
           </div>
@@ -147,14 +150,14 @@ export function BodyAnatomyExplorer({ departments }: { departments: Department[]
                     {dept.category}
                   </p>
                   <h4 className="mt-1 text-base font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
-                    {dept.name}
+                    {deptName(dept)}
                   </h4>
                   <p className="mt-1 text-xs text-slate-300 line-clamp-2">
                     {dept.shortDescription}
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-300">
-                  Explore department
+                  {t.sections.exploreDept}
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>

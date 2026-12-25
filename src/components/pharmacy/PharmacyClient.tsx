@@ -15,6 +15,7 @@ import {
   Shield,
   ShieldCheck,
 } from "lucide-react";
+import { useApp } from "@/components/providers/AppProviders";
 import type { HospitalSettings, PharmacyMedicine } from "@/lib/types";
 
 export function PharmacyClient({
@@ -24,6 +25,7 @@ export function PharmacyClient({
   medicines: PharmacyMedicine[];
   settings: HospitalSettings;
 }) {
+  const { t } = useApp();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [stockFilter, setStockFilter] = useState("all");
@@ -82,15 +84,13 @@ export function PharmacyClient({
         <div className="lg:col-span-8 space-y-4">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-400/20 border border-teal-300/40 px-3 py-1 text-xs font-semibold text-teal-200">
             <Pill className="w-3.5 h-3.5" />
-            Xalveriq Pharmacy Discovery Integration
+            {t.pharmacyPage.badge}
           </span>
           <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight">
-            Check Medicine Availability Before You Visit.
+            {t.pharmacyPage.title}
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-            Search the latest published hospital pharmacy list by brand name, active
-            composition, strength, or category. Online purchasing, prescription uploads,
-            and dosage advice are intentionally excluded.
+            {t.pharmacyPage.subtitle}
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <a
@@ -98,14 +98,14 @@ export function PharmacyClient({
               className="inline-flex items-center gap-2 rounded-full bg-teal-400 hover:bg-teal-300 text-navy-950 px-5 py-2.5 text-xs font-bold transition-colors"
             >
               <Phone className="w-3.5 h-3.5" />
-              Call Counter: {settings.primaryPhone}
+              {t.pharmacyPage.callCounter}: {settings.primaryPhone}
             </a>
             <Link
               href="/admin"
               className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 px-5 py-2.5 text-xs font-semibold text-white transition-colors"
             >
               <Shield className="w-3.5 h-3.5" />
-              Owner Dashboard
+              {t.pharmacyPage.ownerDashboard}
             </Link>
             <a
               href="https://xalveriq.vercel.app/industries/pharmacy/"
@@ -113,18 +113,17 @@ export function PharmacyClient({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-200 hover:text-white px-2 py-2"
             >
-              Pharmacy Plans <ExternalLink className="w-3.5 h-3.5" />
+              {t.pharmacyPage.plansLink} <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
         <div className="lg:col-span-4 rounded-2xl bg-navy-950/60 border border-white/15 p-5 space-y-2.5 text-xs">
           <p className="font-semibold text-amber-300 flex items-center gap-1.5">
             <AlertTriangle className="w-4 h-4 shrink-0" />
-            Demonstration Stock Notice
+            {t.pharmacyPage.stockNoticeTitle}
           </p>
           <p className="text-slate-300 leading-relaxed">
-            All medicine names, manufacturers, and prices shown below are fictional
-            demonstration records. Last reviewed:{" "}
+            {t.pharmacyPage.stockNoticeBody}{" "}
             <strong className="text-white">
               {new Date(settings.stockLastReviewedAt).toLocaleString("en-IN", {
                 dateStyle: "medium",
@@ -132,7 +131,7 @@ export function PharmacyClient({
               })}
             </strong>
           </p>
-          <p className="text-slate-400">Confirm live stock &amp; approved MRP/PTR/PTC at counter.</p>
+          <p className="text-slate-400">{t.pharmacyPage.stockNoticeFoot}</p>
         </div>
       </div>
 
@@ -144,7 +143,7 @@ export function PharmacyClient({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by medicine name, composition, or strength..."
+            placeholder={t.pharmacyPage.searchPlaceholder}
             aria-label="Search medicines and compositions"
             className="w-full rounded-full bg-white border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-navy-900 focus:border-cyan-500 outline-none"
           />
@@ -158,7 +157,7 @@ export function PharmacyClient({
           >
             {categories.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {c === "All" ? t.pharmacyPage.allCategories : c}
               </option>
             ))}
           </select>
@@ -170,11 +169,11 @@ export function PharmacyClient({
             onChange={(e) => setStockFilter(e.target.value)}
             className="w-full rounded-full bg-white border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-cyan-500 outline-none"
           >
-            <option value="all">All Stock Statuses</option>
-            <option value="available">Available</option>
-            <option value="low_stock">Low Stock</option>
-            <option value="confirm_at_counter">Confirm at Counter</option>
-            <option value="out_of_stock">Out of Stock</option>
+            <option value="all">{t.pharmacyPage.allStock}</option>
+            <option value="available">{t.pharmacyPage.available}</option>
+            <option value="low_stock">{t.pharmacyPage.low_stock}</option>
+            <option value="confirm_at_counter">{t.pharmacyPage.confirm_at_counter}</option>
+            <option value="out_of_stock">{t.pharmacyPage.out_of_stock}</option>
           </select>
         </div>
       </div>
@@ -185,11 +184,11 @@ export function PharmacyClient({
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="bg-medical-grey border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider">
-                <th className="py-3.5 px-4 font-semibold">Medicine &amp; Composition</th>
-                <th className="py-3.5 px-4 font-semibold">Category</th>
-                <th className="py-3.5 px-4 font-semibold">Pack / Strength</th>
-                <th className="py-3.5 px-4 font-semibold">Availability</th>
-                <th className="py-3.5 px-4 font-semibold">Sample Prices (₹)</th>
+                <th className="py-3.5 px-4 font-semibold">{t.pharmacyPage.colMedicine}</th>
+                <th className="py-3.5 px-4 font-semibold">{t.pharmacyPage.colCategory}</th>
+                <th className="py-3.5 px-4 font-semibold">{t.pharmacyPage.colPack}</th>
+                <th className="py-3.5 px-4 font-semibold">{t.pharmacyPage.colAvailability}</th>
+                <th className="py-3.5 px-4 font-semibold">{t.pharmacyPage.colPrices}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -203,12 +202,12 @@ export function PharmacyClient({
                       </span>
                     </p>
                     <p className="text-xs text-teal-700 mt-0.5">
-                      Active: {m.composition}
+                      {m.composition}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-0.5">{m.manufacturer}</p>
                     {m.requiresPrescriptionNote && (
                       <span className="inline-block mt-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
-                        Valid prescription required at counter
+                        {t.pharmacyPage.rxNote}
                       </span>
                     )}
                   </td>
@@ -226,7 +225,7 @@ export function PharmacyClient({
                         m.stockStatus
                       )}`}
                     >
-                      {m.stockStatus.replace(/_/g, " ")}
+                      {t.pharmacyPage[m.stockStatus]}
                     </span>
                   </td>
                   <td className="py-4 px-4 text-xs text-slate-700 whitespace-nowrap">
@@ -238,10 +237,10 @@ export function PharmacyClient({
                       </div>
                     ) : (
                       <span className="text-amber-700 font-medium">
-                        Demo · Pending approval
+                        {t.pharmacyPage.pendingApproval}
                         {m.mrpInr !== null && (
                           <span className="block text-[11px] text-slate-400">
-                            (Sample MRP ₹{m.mrpInr.toFixed(2)})
+                            ({t.pharmacyPage.sampleMrp} ₹{m.mrpInr.toFixed(2)})
                           </span>
                         )}
                       </span>
@@ -252,8 +251,7 @@ export function PharmacyClient({
               {filtered.length === 0 && (
                 <tr>
                   <td colSpan={5} className="py-10 text-center text-sm text-slate-500">
-                    No medicines match &ldquo;{query}&rdquo;. Try searching a generic salt
-                    like <em>Paracetamol</em> or <em>Amoxicillin</em>.
+                    {t.pharmacyPage.noResults}
                   </td>
                 </tr>
               )}
@@ -264,78 +262,72 @@ export function PharmacyClient({
 
       {/* Disclosures & Counter QR Poster */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Maharashtra State FDA Disclosures Framework */}
         <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5">
           <div className="flex items-center gap-2 text-teal-700 text-xs font-semibold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
-            Pharmacy Disclosure Readiness
+            {t.pharmacyPage.disclosureEyebrow}
           </div>
           <h2 className="text-2xl font-display font-bold text-navy-900">
-            Licence, Pharmacist &amp; PTR/PTC Disclosures
+            {t.pharmacyPage.disclosureTitle}
           </h2>
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-medical-grey rounded-2xl p-5 border border-slate-200">
             <div>
-              <dt className="text-slate-500">Drug Licence Number</dt>
+              <dt className="text-slate-500">{t.pharmacyPage.licenceNo}</dt>
               <dd className="font-mono font-bold text-navy-900 mt-0.5">
                 {settings.pharmacyLicenceNumber}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Licence Type</dt>
+              <dt className="text-slate-500">{t.pharmacyPage.licenceType}</dt>
               <dd className="font-semibold text-navy-900 mt-0.5">
                 {settings.pharmacyLicenceType}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Licence Holder</dt>
+              <dt className="text-slate-500">{t.pharmacyPage.licenceHolder}</dt>
               <dd className="font-semibold text-navy-900 mt-0.5">
                 {settings.pharmacyLicenceHolder}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Registered Pharmacist</dt>
+              <dt className="text-slate-500">{t.pharmacyPage.pharmacist}</dt>
               <dd className="font-semibold text-navy-900 mt-0.5">
                 {settings.pharmacistName}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">State Council Registration</dt>
+              <dt className="text-slate-500">{t.pharmacyPage.councilReg}</dt>
               <dd className="font-mono font-bold text-navy-900 mt-0.5">
                 {settings.pharmacistRegistration}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Qualification</dt>
+              <dt className="text-slate-500">{t.pharmacyPage.qualification}</dt>
               <dd className="font-semibold text-navy-900 mt-0.5">
                 {settings.pharmacistQualification}
               </dd>
             </div>
           </dl>
-          <p className="text-xs text-slate-500">
-            Hospital pharmacy pricing fields (PTR / PTC) are displayed publicly only once
-            approved by the designated Rate Approver in the Admin Dashboard. Independent
-            software provider — not government-affiliated.
-          </p>
+          <p className="text-xs text-slate-500">{t.pharmacyPage.disclosureFoot}</p>
         </div>
 
-        {/* Printable Counter QR Code Poster */}
         <div
           id="qr-poster"
           className="lg:col-span-5 rounded-3xl bg-white border-2 border-navy-900/15 p-6 sm:p-8 text-center space-y-4 shadow-lg print-only-poster"
         >
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-semibold text-teal-800">
             <QrCode className="w-3.5 h-3.5" />
-            Printable Counter QR Poster
+            {t.pharmacyPage.qrBadge}
           </span>
           <h3 className="text-xl font-display font-bold text-navy-900">
-            Scan to Check Medicine Availability
+            {t.pharmacyPage.qrTitle}
           </h3>
           <div className="mx-auto w-52 h-52 rounded-2xl bg-medical-grey border border-slate-200 flex items-center justify-center p-2">
             {qrDataUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={qrDataUrl}
-                alt="QR code opening the pharmacy medicine catalogue"
+                alt={t.pharmacyPage.qrTitle}
                 className="w-full h-full object-contain"
               />
             ) : (
@@ -350,7 +342,7 @@ export function PharmacyClient({
               className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 hover:bg-teal-700 text-white px-4 py-2 text-xs font-semibold transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
-              Print Poster
+              {t.pharmacyPage.printBtn}
             </button>
             {qrDataUrl && (
               <a
@@ -359,7 +351,7 @@ export function PharmacyClient({
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 hover:bg-slate-50 text-navy-900 px-4 py-2 text-xs font-semibold transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                Download PNG
+                {t.pharmacyPage.downloadBtn}
               </a>
             )}
           </div>

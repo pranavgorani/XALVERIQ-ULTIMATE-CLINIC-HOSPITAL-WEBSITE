@@ -23,7 +23,7 @@ export function Footer() {
             className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/90 hover:bg-rose-500 px-3.5 py-1.5 text-xs font-bold text-white transition-colors shrink-0"
           >
             <Phone className="w-3.5 h-3.5" />
-            Call 108 / 112
+            {t.sections.callEmergency}
           </a>
         </div>
       </div>
@@ -36,8 +36,7 @@ export function Footer() {
           </Link>
           <p className="text-sm text-slate-300 leading-relaxed">{t.footer.tagline}</p>
           <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-400/25 rounded-lg px-3 py-2">
-            Illustrative Demo Hospital — sample schedules, prices, and doctor profiles
-            awaiting verification prior to clinical launch.
+            {t.footer.authenticityNote}
           </p>
         </div>
 
@@ -62,10 +61,10 @@ export function Footer() {
           </h3>
           <ul className="space-y-2.5 text-sm text-slate-300">
             <li><Link href="/appointments" className="hover:text-cyan-400 transition-colors">{t.nav.appointments}</Link></li>
-            <li><Link href="/appointments#status-lookup" className="hover:text-cyan-400 transition-colors">Check Request Status</Link></li>
-            <li><Link href="/pharmacy#qr-poster" className="hover:text-cyan-400 transition-colors">Pharmacy QR Poster</Link></li>
+            <li><Link href="/appointments#status-lookup" className="hover:text-cyan-400 transition-colors">{t.footer.checkStatus}</Link></li>
+            <li><Link href="/pharmacy#qr-poster" className="hover:text-cyan-400 transition-colors">{t.footer.qrPoster}</Link></li>
             <li><Link href="/contact" className="hover:text-cyan-400 transition-colors">{t.nav.contact}</Link></li>
-            <li><Link href="/admin" className="hover:text-cyan-400 transition-colors">Staff / Admin Portal</Link></li>
+            <li><Link href="/admin" className="hover:text-cyan-400 transition-colors">{t.footer.adminPortal}</Link></li>
           </ul>
         </div>
 
@@ -84,7 +83,7 @@ export function Footer() {
                 className="flex items-start gap-2.5 hover:text-cyan-400 transition-colors"
               >
                 <MapPin className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                <span>Maharashtra, India (Exact address pending confirmation)</span>
+                <span>{t.footer.addressText}</span>
               </a>
             </li>
             <li className="flex items-center gap-2.5">
@@ -103,12 +102,12 @@ export function Footer() {
           </ul>
           <div className="mt-4 flex flex-wrap gap-2">
             <a
-              href="https://wa.me/919876543210?text=Hi%20Xalveriq%2C%20I%20would%20like%20to%20enquire%20about%20the%20Maharashtra%20Clinic%20%26%20Hospital%20demo."
+              href="https://wa.me/919876543210?text=Hi%20Xalveriq%2C%20I%20would%20like%20to%20enquire%20about%20the%20Maharashtra%20Clinic%20%26%20Hospital%20platform."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/40 px-3 py-1.5 text-xs font-semibold text-teal-200 hover:bg-teal-500/30 transition-colors"
             >
-              WhatsApp Enquiry
+              {t.footer.whatsappEnquiry}
             </a>
             <button
               type="button"
@@ -116,7 +115,7 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              {t.footer.reduceMotion}: {reduceMotion ? "ON" : "OFF"}
+              {t.footer.reduceMotion}: {reduceMotion ? t.footer.on : t.footer.off}
             </button>
           </div>
         </div>
