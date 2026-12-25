@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  --color-navy-950: #050d1a;
+  --color-navy-900: #071426;
+  --color-navy-800: #0b1d35;
+  --color-navy-700: #112a4d;
+  --color-cyan-400: #19c7e8;
+  --color-teal-500: #13b8a6;
+  --color-teal-700: #0e7c72;
+  --color-electric-500: #387bff;
+  --color-violet-500: #8067ff;
+  --color-medical-grey: #f4f7fa;
+  --color-xalveriq-gold: #ffc531;
+  --color-xalveriq-coral: #ff5b57;
+  --color-xalveriq-teal: #12b3a4;
+
+  --font-inter: "Inter";
+  --font-manrope: "Manrope";
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-devanagari: "Noto Sans Devanagari";
+  --font-sans: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-manrope), var(--font-devanagari), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --surface-dark: #071426;
+  --surface-midnight: #0b1d35;
+  --surface-soft: #f4f7fa;
+  --accent-cyan: #19c7e8;
+  --accent-teal: #13b8a6;
+  --accent-blue: #387bff;
+  --accent-violet: #8067ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background: #ffffff;
+  color: #0b1d35;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Focus accessibility rings */
+:focus-visible {
+  outline: 2px solid #19c7e8;
+  outline-offset: 2px;
+}
+
+/* Subtle architectural medical grid background */
+.medical-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(25, 199, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 199, 232, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.medical-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 29, 53, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 29, 53, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Selective premium glassmorphism */
+.glass-dark {
+  background: rgba(11, 29, 53, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(11, 29, 53, 0.08);
+}
+
+/* Gradient headline glow */
+.text-gradient-med {
+  background: linear-gradient(110deg, #ffffff 0%, #99e9f8 45%, #13b8a6 85%, #8067ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gentle floating pulse */
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 3.6s ease-in-out infinite;
+}
+
+/* Reduced motion honors both OS preference and explicit UI toggle */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduce-motion {
+  scroll-behavior: auto;
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Print styles for Pharmacy QR Poster */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  .print-only-poster {
+    display: block !important;
+    box-shadow: none !important;
+    border: 2px solid #0b1d35 !important;
+    page-break-inside: avoid;
+  }
+}
