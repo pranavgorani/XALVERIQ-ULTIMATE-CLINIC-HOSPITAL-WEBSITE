@@ -21,12 +21,15 @@ import {
   Users,
 } from "lucide-react";
 import { XalveriqLogo } from "@/components/brand/XalveriqLogo";
+import { DoctorVerifiedBadge } from "@/components/doctors/DoctorVerifiedBadge";
+import { getDoctorVerificationLabel, isDoctorVerified } from "@/lib/doctor-verification";
 import type {
   Appointment,
   AppointmentStatus,
   AuditLog,
   Department,
   Doctor,
+  DoctorVerificationStatus,
   Enquiry,
   FaqItem,
   HospitalSettings,
@@ -97,6 +100,11 @@ export function AdminClient({
   const [newDocName, setNewDocName] = useState("");
   const [newDocDept, setNewDocDept] = useState("cardiology");
   const [newDocSpec, setNewDocSpec] = useState("");
+  const [verifyingDocId, setVerifyingDocId] = useState<string | null>(null);
+  const [verifyCreds, setVerifyCreds] = useState("");
+  const [verifyRegNo, setVerifyRegNo] = useState("");
+  const [verifyNotes, setVerifyNotes] = useState("");
+  const [verifyBusy, setVerifyBusy] = useState(false);
   const [newMedName, setNewMedName] = useState("");
   const [newMedComp, setNewMedComp] = useState("");
   const [newMedStatus, setNewMedStatus] = useState<PharmacyMedicine["stockStatus"]>("available");
@@ -219,6 +227,42 @@ export function AdminClient({
       loadOverview();
     } else {
       notify("err", "Delete failed.");
+    }
+  };
+
+  const updateDoctorVerification = async (
+    doctorId: string,
+    verificationStatus: DoctorVerificationStatus,
+    payload?: { approvedCredentials?: string; registrationNumber?: string; notes?: string }
+  ) => {
+    setVerifyBusy(true);
+    try {
+      const res = await fetch("/api/admin/doctors/verify", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          doctorId,
+          verificationStatus,
+          approvedCredentials: payload?.approvedCredentials ?? "",
+          registrationNumber: payload?.registrationNumber ?? "",
+          notes: payload?.notes ?? "",
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        notify("err", json.error || "Could not update verification status.");
+        return;
+      }
+      setVerifyingDocId(null);
+      setVerifyCreds("");
+      setVerifyRegNo("");
+      setVerifyNotes("");
+      notify("ok", `Doctor verification set to ${verificationStatus}. Audit log recorded.`);
+      loadOverview();
+    } catch {
+      notify("err", "Network error while updating verification status.");
+    } finally {
+      setVerifyBusy(false);
     }
   };
 
@@ -650,18 +694,139 @@ export function AdminClient({
                 </button>
               </form>
 
-              <div className="rounded-3xl bg-white border border-slate-200 p-5 space-y-2">
-                {data.doctors.map((d) => (
-                  <div key={d.id} className="flex items-center justify-between rounded-xl bg-medical-grey px-4 py-3 text-xs">
-                    <div>
-                      <p className="font-bold text-navy-900">{d.fullName}</p>
-                      <p className="text-slate-500">{d.departmentName} · {d.consultationHours}</p>
+              <div className="rounded-3xl bg-white border border-slate-200 p-5 space-y-3">
+                {data.doctors.map((d) => {
+                  const canVerify = data.user.permissions.includes("doctors:verify");
+                  const verified = isDoctorVerified(d);
+                  const statusLabel = getDoctorVerificationLabel(d);
+                  const isOpen = verifyingDocId === d.id;
+
+                  return (
+                    <div key={d.id} className="rounded-2xl bg-medical-grey border border-slate-200/80 px-4 py-3 text-xs space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-bold text-navy-900 flex items-center gap-1.5 flex-wrap">
+                            <span>{d.fullName}</span>
+                            {verified && <DoctorVerifiedBadge size="sm" tooltip="Hospital Verified" />}
+                            <span
+                              className={`ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                verified
+                                  ? "bg-blue-100 text-blue-800"
+                                  : d.verificationStatus === "rejected"
+                                    ? "bg-rose-100 text-rose-800"
+                                    : d.isDemoProfile
+                                      ? "bg-slate-200 text-slate-700"
+                                      : "bg-amber-100 text-amber-900"
+                              }`}
+                            >
+                              {statusLabel}
+                            </span>
+                          </p>
+                          <p className="text-slate-500 mt-0.5">
+                            {d.departmentName} · {d.consultationHours}
+                            {d.verifiedBy && d.verifiedAt
+                              ? ` · Updated by ${d.verifiedBy} (${new Date(d.verifiedAt).toLocaleDateString("en-IN")})`
+                              : ""}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          {canVerify && (
+                            <>
+                              {!verified && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setVerifyingDocId(isOpen ? null : d.id);
+                                    setVerifyCreds(d.approvedCredentials || "");
+                                    setVerifyRegNo(
+                                      d.registrationNumber && d.registrationNumber !== "Pending Approval"
+                                        ? d.registrationNumber
+                                        : ""
+                                    );
+                                    setVerifyNotes("");
+                                  }}
+                                  className="rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 text-[11px] font-bold transition-colors"
+                                >
+                                  Verify Doctor
+                                </button>
+                              )}
+                              {d.verificationStatus !== "pending" && (
+                                <button
+                                  type="button"
+                                  disabled={verifyBusy}
+                                  onClick={() => updateDoctorVerification(d.id, "pending")}
+                                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 text-[11px] font-semibold"
+                                >
+                                  Set Pending
+                                </button>
+                              )}
+                              {d.verificationStatus !== "rejected" && (
+                                <button
+                                  type="button"
+                                  disabled={verifyBusy}
+                                  onClick={() => updateDoctorVerification(d.id, "rejected")}
+                                  className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 px-2.5 py-1.5 text-[11px] font-semibold"
+                                >
+                                  Reject
+                                </button>
+                              )}
+                            </>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => deleteDoctor(d.id)}
+                            aria-label={`Delete ${d.fullName}`}
+                            className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {canVerify && isOpen && (
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            updateDoctorVerification(d.id, "verified", {
+                              approvedCredentials: verifyCreds,
+                              registrationNumber: verifyRegNo,
+                              notes: verifyNotes,
+                            });
+                          }}
+                          className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200"
+                        >
+                          <input
+                            required
+                            value={verifyCreds}
+                            onChange={(e) => setVerifyCreds(e.target.value)}
+                            placeholder="Approved credentials (e.g. MBBS, MD)"
+                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          />
+                          <input
+                            required
+                            value={verifyRegNo}
+                            onChange={(e) => setVerifyRegNo(e.target.value)}
+                            placeholder="Verified Reg. No."
+                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          />
+                          <input
+                            value={verifyNotes}
+                            onChange={(e) => setVerifyNotes(e.target.value)}
+                            placeholder="Verification note (optional)"
+                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          />
+                          <button
+                            type="submit"
+                            disabled={verifyBusy}
+                            className="rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 text-xs font-bold disabled:opacity-60"
+                          >
+                            {verifyBusy ? "Saving..." : "Confirm Verified"}
+                          </button>
+                        </form>
+                      )}
                     </div>
-                    <button type="button" onClick={() => deleteDoctor(d.id)} aria-label={`Delete ${d.fullName}`} className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg">
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}

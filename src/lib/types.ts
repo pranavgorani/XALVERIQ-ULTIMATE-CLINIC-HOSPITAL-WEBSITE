@@ -82,6 +82,8 @@ export interface Department {
   sortOrder: number;
 }
 
+export type DoctorVerificationStatus = "pending" | "verified" | "rejected";
+
 export interface Doctor {
   id: string;
   slug: string;
@@ -92,6 +94,10 @@ export interface Doctor {
   qualifications: string;
   registrationNumber: string;
   registrationVerified: boolean;
+  verificationStatus: DoctorVerificationStatus;
+  verifiedBy: string | null;
+  verifiedAt: string | null;
+  approvedCredentials: string | null;
   experienceYears: number | null;
   experienceVerified: boolean;
   bio: string;

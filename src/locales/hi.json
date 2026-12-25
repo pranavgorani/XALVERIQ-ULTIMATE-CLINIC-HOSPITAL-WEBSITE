@@ -206,7 +206,11 @@
   "doctorCard": {
     "bookSlot": "समय बुक करें",
     "profile": "प्रोफ़ाइल",
-    "illustrativeBadge": "सत्यापन लंबित"
+    "illustrativeBadge": "सत्यापन लंबित",
+    "sampleProfileBadge": "नमूना प्रोफ़ाइल",
+    "verifiedDoctorBadge": "सत्यापित डॉक्टर",
+    "verificationRejectedBadge": "सत्यापन अस्वीकृत",
+    "hospitalVerifiedTooltip": "अस्पताल द्वारा सत्यापित"
   },
   "appointmentForm": {
     "privacyBanner": "ऑनलाइन समय अनुरोधों की पुष्टि से पहले रिसेप्शन समीक्षा करता है। कृपया यहाँ निदान, जाँच रिपोर्ट या प्रिस्क्रिप्शन न लिखें।",

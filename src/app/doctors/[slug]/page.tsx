@@ -8,7 +8,13 @@ import {
   Languages,
   ShieldCheck,
 } from "lucide-react";
+import { DoctorVerifiedBadge } from "@/components/doctors/DoctorVerifiedBadge";
 import { getPublicData, readDb } from "@/lib/db";
+import {
+  getDoctorDisplayCredentials,
+  getDoctorVerificationLabel,
+  isDoctorVerified,
+} from "@/lib/doctor-verification";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +28,9 @@ export default async function DoctorDetailPage({
   const { doctors } = getPublicData(db);
   const doctor = doctors.find((d) => d.slug === slug);
   if (!doctor) notFound();
+  const verified = isDoctorVerified(doctor);
+  const statusLabel = getDoctorVerificationLabel(doctor);
+  const displayCredentials = getDoctorDisplayCredentials(doctor);
 
   return (
     <div className="pt-24 pb-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -51,16 +60,26 @@ export default async function DoctorDetailPage({
             >
               {doctor.departmentName}
             </Link>
-            {doctor.isDemoProfile && (
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                Verification Pending
-              </span>
-            )}
+            <span
+              data-testid="doctor-detail-status-pill"
+              className={`rounded-full px-3 py-1 text-xs font-bold ${
+                verified
+                  ? "bg-blue-600 text-white"
+                  : doctor.verificationStatus === "rejected"
+                    ? "bg-rose-100 text-rose-800"
+                    : doctor.isDemoProfile
+                      ? "bg-slate-100 border border-slate-300 text-slate-800"
+                      : "bg-amber-100 text-amber-900"
+              }`}
+            >
+              {statusLabel}
+            </span>
           </div>
 
           <div>
-            <h1 className="text-3xl font-display font-bold text-navy-900">
-              {doctor.fullName}
+            <h1 className="text-3xl font-display font-bold text-navy-900 flex items-center gap-2 flex-wrap">
+              <span>{doctor.fullName}</span>
+              {verified && <DoctorVerifiedBadge size="md" tooltip="Hospital Verified" />}
             </h1>
             <p className="text-sm font-semibold text-teal-700 mt-1">
               {doctor.speciality}
@@ -72,21 +91,36 @@ export default async function DoctorDetailPage({
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-medical-grey rounded-2xl p-4 border border-slate-200">
             <div>
               <dt className="text-slate-500">Qualifications</dt>
-              <dd className="font-semibold text-navy-900 mt-0.5">{doctor.qualifications}</dd>
+              <dd className="font-semibold text-navy-900 mt-0.5">{displayCredentials}</dd>
             </div>
             <div>
               <dt className="text-slate-500">Registration No.</dt>
               <dd className="font-semibold text-navy-900 mt-0.5 flex items-center gap-1">
-                {doctor.registrationVerified ? (
+                {verified ? (
                   <>
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                     {doctor.registrationNumber}
                   </>
+                ) : doctor.verificationStatus === "rejected" ? (
+                  "Verification rejected — pending review"
                 ) : (
                   "Pending hospital verification"
                 )}
               </dd>
             </div>
+            {verified && doctor.verifiedAt && (
+              <div className="sm:col-span-2 pt-1 border-t border-slate-200/80">
+                <dt className="text-slate-500">Verification Record</dt>
+                <dd className="font-semibold text-blue-700 mt-0.5">
+                  Hospital Verified on{" "}
+                  {new Date(doctor.verifiedAt).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </dd>
+              </div>
+            )}
             <div>
               <dt className="text-slate-500">Experience</dt>
               <dd className="font-semibold text-navy-900 mt-0.5">

@@ -48,15 +48,27 @@ export async function POST(req: NextRequest) {
     if (data.id) {
       const idx = db.doctors.findIndex((d) => d.id === data.id);
       if (idx === -1) return null;
+      const current = db.doctors[idx];
       const updated = {
-        ...db.doctors[idx],
+        ...current,
         fullName: sanitizePlainText(data.fullName),
         departmentSlug: dept.slug,
         departmentName: dept.name,
         speciality: sanitizePlainText(data.speciality),
-        qualifications: sanitizePlainText(data.qualifications),
-        registrationNumber: sanitizePlainText(data.registrationNumber),
-        registrationVerified: data.registrationVerified,
+        qualifications:
+          current.verificationStatus === "verified" && current.approvedCredentials
+            ? current.approvedCredentials
+            : sanitizePlainText(data.qualifications),
+        registrationNumber:
+          current.verificationStatus === "verified"
+            ? current.registrationNumber
+            : sanitizePlainText(data.registrationNumber),
+        // Verification status and flags are managed exclusively via PATCH /api/admin/doctors/verify
+        registrationVerified: current.registrationVerified,
+        verificationStatus: current.verificationStatus,
+        verifiedBy: current.verifiedBy,
+        verifiedAt: current.verifiedAt,
+        approvedCredentials: current.approvedCredentials,
         experienceYears: data.experienceYears,
         experienceVerified: data.experienceVerified,
         bio: sanitizePlainText(data.bio),
@@ -66,7 +78,7 @@ export async function POST(req: NextRequest) {
         consultationFeeInr: data.consultationFeeInr,
         feeApproved: data.feeApproved,
         photoUrl: isSafeLocalAssetPath(data.photoUrl) ? data.photoUrl : "/images/doctors/doctor-arjun.webp",
-        isDemoProfile: data.isDemoProfile,
+        isDemoProfile: current.verificationStatus === "verified" ? false : data.isDemoProfile,
         isPublished: data.isPublished,
       };
       db.doctors[idx] = updated;
@@ -92,7 +104,12 @@ export async function POST(req: NextRequest) {
       speciality: sanitizePlainText(data.speciality),
       qualifications: sanitizePlainText(data.qualifications),
       registrationNumber: sanitizePlainText(data.registrationNumber),
-      registrationVerified: data.registrationVerified,
+      // New doctor profiles ALWAYS start unverified until an authorized admin verifies them
+      registrationVerified: false,
+      verificationStatus: "pending" as const,
+      verifiedBy: null,
+      verifiedAt: null,
+      approvedCredentials: null,
       experienceYears: data.experienceYears,
       experienceVerified: data.experienceVerified,
       bio: sanitizePlainText(data.bio),
@@ -101,7 +118,7 @@ export async function POST(req: NextRequest) {
       availableDays: data.availableDays,
       consultationFeeInr: data.consultationFeeInr,
       feeApproved: data.feeApproved,
-      photoUrl: data.photoUrl.startsWith("/") ? data.photoUrl : "/images/doctors/doctor-arjun.webp",
+      photoUrl: isSafeLocalAssetPath(data.photoUrl) ? data.photoUrl : "/images/doctors/doctor-arjun.webp",
       isDemoProfile: data.isDemoProfile,
       isPublished: data.isPublished,
     };

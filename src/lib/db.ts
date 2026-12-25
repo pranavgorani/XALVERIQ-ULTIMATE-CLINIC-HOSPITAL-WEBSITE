@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { createSeedDatabase } from "./seed-data";
+import { normalizeDoctorVerification } from "./doctor-verification";
 import type { AuditLog, DatabaseSchema, UserRole } from "./types";
 
 const DB_DIR = path.join(process.cwd(), "data");
@@ -16,6 +17,9 @@ function loadDatabaseSync(): DatabaseSchema {
       const raw = fs.readFileSync(DB_FILE, "utf8");
       const parsed = JSON.parse(raw) as DatabaseSchema;
       if (parsed && parsed.settings && Array.isArray(parsed.departments)) {
+        if (Array.isArray(parsed.doctors)) {
+          parsed.doctors = parsed.doctors.map(normalizeDoctorVerification);
+        }
         memoryFallback = parsed;
         return parsed;
       }

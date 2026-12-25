@@ -97,7 +97,6 @@ export const doctorUpsertSchema = z.object({
   speciality: z.string().trim().min(2).max(120),
   qualifications: z.string().trim().min(2).max(200),
   registrationNumber: z.string().trim().max(80).default("Pending Approval"),
-  registrationVerified: z.boolean().default(false),
   experienceYears: z.number().int().min(0).max(70).nullable().default(null),
   experienceVerified: z.boolean().default(false),
   bio: z.string().trim().min(10).max(800),
@@ -110,6 +109,33 @@ export const doctorUpsertSchema = z.object({
   isDemoProfile: z.boolean().default(true),
   isPublished: z.boolean().default(true),
 });
+
+export const doctorVerificationSchema = z
+  .object({
+    doctorId: z.string().trim().min(2).max(80),
+    verificationStatus: z.enum(["pending", "verified", "rejected"]),
+    approvedCredentials: z.string().trim().max(240).optional().or(z.literal("")),
+    registrationNumber: z.string().trim().max(80).optional().or(z.literal("")),
+    notes: z.string().trim().max(400).optional().or(z.literal("")),
+  })
+  .superRefine((val, ctx) => {
+    if (val.verificationStatus === "verified") {
+      if (!val.approvedCredentials || val.approvedCredentials.trim().length < 3) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["approvedCredentials"],
+          message: "Approved credentials are required before marking a doctor verified.",
+        });
+      }
+      if (!val.registrationNumber || val.registrationNumber.trim().length < 3) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["registrationNumber"],
+          message: "A verified registration number is required before marking a doctor verified.",
+        });
+      }
+    }
+  });
 
 export const departmentUpsertSchema = z.object({
   id: z.string().optional(),

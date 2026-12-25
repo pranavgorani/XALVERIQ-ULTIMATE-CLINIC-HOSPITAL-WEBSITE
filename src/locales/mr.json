@@ -206,7 +206,11 @@
   "doctorCard": {
     "bookSlot": "वेळ बुक करा",
     "profile": "तपशील पहा",
-    "illustrativeBadge": "पडताळणी प्रलंबित"
+    "illustrativeBadge": "पडताळणी प्रलंबित",
+    "sampleProfileBadge": "नमुना प्रोफाइल",
+    "verifiedDoctorBadge": "सत्यापित डॉक्टर",
+    "verificationRejectedBadge": "पडताळणी नाकारली",
+    "hospitalVerifiedTooltip": "रुग्णालयाने सत्यापित"
   },
   "appointmentForm": {
     "privacyBanner": "ऑनलाइन वेळेच्या विनंत्यांची निश्चितीपूर्वी रिसेप्शनकडून तपासणी केली जाते. कृपया येथे निदान, अहवाल किंवा प्रिस्क्रिप्शन लिहू नका.",

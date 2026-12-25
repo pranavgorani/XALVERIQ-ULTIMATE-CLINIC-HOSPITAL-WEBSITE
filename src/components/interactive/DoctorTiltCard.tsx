@@ -4,12 +4,35 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, CalendarCheck, Clock, Languages } from "lucide-react";
+import { DoctorVerifiedBadge } from "@/components/doctors/DoctorVerifiedBadge";
 import { useApp } from "@/components/providers/AppProviders";
+import { getDoctorDisplayCredentials, isDoctorVerified } from "@/lib/doctor-verification";
 import type { Doctor } from "@/lib/types";
 
 export function DoctorTiltCard({ doctor }: { doctor: Doctor }) {
   const { reduceMotion, t } = useApp();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const verified = isDoctorVerified(doctor);
+  const displayCredentials = getDoctorDisplayCredentials(doctor);
+  const statusPill = verified
+    ? {
+        label: t.doctorCard.verifiedDoctorBadge,
+        className: "bg-blue-600/95 text-white border border-blue-400/40",
+      }
+    : doctor.verificationStatus === "rejected"
+      ? {
+          label: t.doctorCard.verificationRejectedBadge,
+          className: "bg-rose-600/90 text-white border border-rose-400/40",
+        }
+      : doctor.isDemoProfile
+        ? {
+            label: t.doctorCard.sampleProfileBadge,
+            className: "bg-slate-900/80 backdrop-blur-md text-amber-200 border border-amber-300/40",
+          }
+        : {
+            label: t.doctorCard.illustrativeBadge,
+            className: "bg-amber-400/90 text-navy-950",
+          };
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduceMotion) return;
@@ -44,20 +67,24 @@ export function DoctorTiltCard({ doctor }: { doctor: Doctor }) {
           <span className="rounded-full bg-navy-900/80 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-cyan-300">
             {doctor.departmentName}
           </span>
-          {doctor.isDemoProfile && (
-            <span className="rounded-full bg-amber-400/90 px-2.5 py-1 text-[10px] font-bold text-navy-950">
-              {t.doctorCard.illustrativeBadge}
-            </span>
-          )}
+          <span
+            data-testid="doctor-status-pill"
+            className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${statusPill.className}`}
+          >
+            {statusPill.label}
+          </span>
         </div>
       </div>
 
       <div className="p-5 flex-1 flex flex-col">
-        <h3 className="text-lg font-display font-bold text-navy-900 leading-snug">
-          {doctor.fullName}
+        <h3 className="text-lg font-display font-bold text-navy-900 leading-snug flex items-center gap-1.5">
+          <span>{doctor.fullName}</span>
+          {verified && (
+            <DoctorVerifiedBadge size="sm" tooltip={t.doctorCard.hospitalVerifiedTooltip} />
+          )}
         </h3>
         <p className="text-xs font-semibold text-teal-700 mt-0.5">{doctor.speciality}</p>
-        <p className="text-xs text-slate-500 mt-2">{doctor.qualifications}</p>
+        <p className="text-xs text-slate-500 mt-2">{displayCredentials}</p>
 
         <div className="mt-4 space-y-1.5 text-xs text-slate-600">
           <p className="flex items-center gap-1.5">

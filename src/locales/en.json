@@ -206,7 +206,11 @@
   "doctorCard": {
     "bookSlot": "Book Slot",
     "profile": "Profile",
-    "illustrativeBadge": "Verification Pending"
+    "illustrativeBadge": "Verification Pending",
+    "sampleProfileBadge": "Sample Profile",
+    "verifiedDoctorBadge": "Verified Doctor",
+    "verificationRejectedBadge": "Verification Rejected",
+    "hospitalVerifiedTooltip": "Hospital Verified"
   },
   "appointmentForm": {
     "privacyBanner": "Online slot requests are reviewed by reception before confirmation. Do not enter diagnoses, test results, or prescriptions.",
