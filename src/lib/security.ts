@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import type { SessionPayload, UserRole } from "./types";
 
 const SESSION_COOKIE_NAME = "xalveriq_session";
@@ -9,7 +9,6 @@ function getSessionSecret(): string {
   if (configured && configured.length >= 16) {
     return configured;
   }
-  // Ephemeral deterministic dev fallback scoped to runtime process so secrets are never hardcoded in client bundles.
   const globalKey = "__xalveriq_dev_secret__";
   const g = globalThis as unknown as Record<string, string | undefined>;
   if (!g[globalKey]) {
@@ -24,6 +23,10 @@ function getSessionSecret(): string {
   return g[globalKey]!;
 }
 
+// Dummy scrypt hash used to equalize response timing when account email is unknown (anti-enumeration)
+const DUMMY_HASH =
+  "0123456789abcdef0123456789abcdef:" + "0".repeat(128);
+
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
   const derived = crypto.scryptSync(password, salt, 64).toString("hex");
@@ -37,6 +40,14 @@ export function verifyPassword(password: string, storedHash: string): boolean {
   const storedBuf = Buffer.from(keyHex, "hex");
   if (derived.length !== storedBuf.length) return false;
   return crypto.timingSafeEqual(derived, storedBuf);
+}
+
+export function dummyPasswordCheck(password: string): void {
+  try {
+    verifyPassword(password, DUMMY_HASH);
+  } catch {
+    // Timing equalization only
+  }
 }
 
 export function signSessionToken(payload: SessionPayload): string {
@@ -86,7 +97,7 @@ export function getSessionFromRequest(req: NextRequest): SessionPayload | null {
   return verifySessionToken(token);
 }
 
-// Role permission matrix enforced strictly on the server
+// Role permission matrix enforced strictly on the server (deny-by-default)
 export const ROLE_PERMISSIONS: Record<UserRole, Set<string>> = {
   super_admin: new Set([
     "overview",
@@ -124,7 +135,7 @@ export function hasPermission(role: UserRole, resource: string): boolean {
   return ROLE_PERMISSIONS[role]?.has(resource) ?? false;
 }
 
-// Sliding-window in-memory rate limiter (documented: use Upstash Redis / Vercel KV for multi-region prod)
+// Sliding-window in-memory rate limiter (use Upstash Redis / Vercel KV for multi-region production)
 const rateBuckets = new Map<string, number[]>();
 
 export function checkRateLimit(
@@ -148,6 +159,42 @@ export function checkRateLimit(
   return { allowed: true, remaining: maxRequests - valid.length };
 }
 
+// Account lockout tracker (progressive lock after 5 consecutive failures for 15 minutes)
+interface LockoutEntry {
+  failures: number;
+  lockedUntil: number;
+}
+const loginLockouts = new Map<string, LockoutEntry>();
+const MAX_LOGIN_FAILURES = 5;
+const LOCKOUT_MS = 15 * 60 * 1000;
+
+export function getLoginLockStatus(key: string): { locked: boolean; retryAfterSec: number } {
+  const entry = loginLockouts.get(key);
+  if (!entry) return { locked: false, retryAfterSec: 0 };
+  if (entry.lockedUntil > Date.now()) {
+    return {
+      locked: true,
+      retryAfterSec: Math.ceil((entry.lockedUntil - Date.now()) / 1000),
+    };
+  }
+  return { locked: false, retryAfterSec: 0 };
+}
+
+export function recordLoginFailure(key: string): { locked: boolean; failures: number } {
+  const existing = loginLockouts.get(key) ?? { failures: 0, lockedUntil: 0 };
+  const nextFailures = existing.failures + 1;
+  const locked = nextFailures >= MAX_LOGIN_FAILURES;
+  loginLockouts.set(key, {
+    failures: nextFailures,
+    lockedUntil: locked ? Date.now() + LOCKOUT_MS : 0,
+  });
+  return { locked, failures: nextFailures };
+}
+
+export function clearLoginFailures(key: string): void {
+  loginLockouts.delete(key);
+}
+
 export function getClientIp(req: NextRequest): string {
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0]?.trim() || "unknown";
@@ -157,7 +204,7 @@ export function getClientIp(req: NextRequest): string {
 // Strict same-origin check to defend mutating routes from CSRF
 export function isSameOriginRequest(req: NextRequest): boolean {
   const origin = req.headers.get("origin");
-  if (!origin) return true; // Non-browser curl/server clients without Origin header
+  if (!origin) return true;
   const host = req.headers.get("host");
   if (!host) return false;
   try {
@@ -166,6 +213,72 @@ export function isSameOriginRequest(req: NextRequest): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * Safely parse JSON request body with a strict maximum byte limit to prevent
+ * oversized payload / memory exhaustion attacks (mitigates GHSA-mrhx-c7xc-m3w5).
+ */
+export async function readJsonWithLimit(
+  req: NextRequest,
+  maxBytes = 32_768
+): Promise<{ ok: true; data: unknown } | { ok: false; response: NextResponse }> {
+  const declared = req.headers.get("content-length");
+  if (declared && Number(declared) > maxBytes) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: "Request payload exceeds maximum allowed size." },
+        { status: 413 }
+      ),
+    };
+  }
+
+  let rawText: string;
+  try {
+    rawText = await req.text();
+  } catch {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Unable to read request body." }, { status: 400 }),
+    };
+  }
+
+  if (Buffer.byteLength(rawText, "utf8") > maxBytes) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: "Request payload exceeds maximum allowed size." },
+        { status: 413 }
+      ),
+    };
+  }
+
+  try {
+    return { ok: true, data: JSON.parse(rawText) };
+  } catch {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 }),
+    };
+  }
+}
+
+/**
+ * Validates that an image path is a safe relative local asset path (no protocol injection or traversal).
+ */
+export function isSafeLocalAssetPath(input: string): boolean {
+  if (!input.startsWith("/images/")) return false;
+  if (input.includes("..") || input.includes("\\") || input.includes("\0")) return false;
+  return /^\/images\/[a-zA-Z0-9/_-]+\.(jpg|jpeg|png|webp|avif|svg)$/.test(input);
+}
+
+/**
+ * Validates safe relative redirect/link URLs (blocks javascript:, data:, external open redirects).
+ */
+export function isSafeRelativeHref(href: string): boolean {
+  if (!href.startsWith("/") || href.startsWith("//")) return false;
+  return !href.includes("\\") && !href.includes("\0");
 }
 
 export function makeIdempotencyHash(parts: string[]): string {

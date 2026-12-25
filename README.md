@@ -1,43 +1,144 @@
-# XALVERIQ — Ultimate Clinic & Hospital Website
+# XALVERIQ — Clinic & Hospital Digital Platform
 
-A modern, futuristic, accessible **Clinic & Hospital** web platform built under the **XALVERIQ** brand ecosystem.
+A security-hardened, multilingual, 3D-enhanced **Clinic & Hospital** web platform built under the **XALVERIQ** brand ecosystem for Maharashtra, India.
 
-- Main Brand Reference: https://xalveriq.vercel.app/
-- Pharmacy Discovery Reference: https://xalveriq.vercel.app/industries/pharmacy/
+- **Production URL:** https://xalveriq-ultimate-clinic-hospital-w.vercel.app
+- **Main Brand Reference:** https://xalveriq.vercel.app/
+- **Pharmacy Discovery Reference:** https://xalveriq.vercel.app/industries/pharmacy/
+- **Documentation Hub:** [`docs/README.md`](./docs/README.md)
 
-> **Authenticity & Demo Notice:** Default records use clearly labelled illustrative demonstration data (departments, doctor profiles, pharmacy stock, Maharashtra State FDA disclosure fields, and service rates). No fabricated accreditations, unverified medical credentials, online medicine sales, or patient medical-record storage are included.
-
----
-
-## Tech Stack
-
-- **Framework:** Next.js 15 (App Router) + React 19 + TypeScript 5
-- **Styling:** Tailwind CSS v4 (`Plus Jakarta Sans`, `Manrope`, `Inter`, `Noto Sans Devanagari`)
-- **3D & Motion:** Three.js, React Three Fiber, Drei, GSAP (`ScrollTrigger`), Lenis
-- **Validation & Security:** Zod, Node `crypto` (`scryptSync` + `timingSafeEqual` + HMAC-SHA256 `HttpOnly` cookies), RBAC across 6 roles, same-origin CSRF checks, sliding-window rate limits, CSP headers
-- **QR Poster:** `qrcode` (client-side scannable PNG + printable counter poster)
-- **Testing:** Playwright E2E + responsive viewport verification (`320px`–`1920px`)
+> **Authenticity Notice:** No fabricated accreditations, unverified medical credentials, online medicine sales, prescription uploads, or patient electronic medical records are stored in this MVP.
 
 ---
 
-## Pages & Features
+## Key Features
 
-- `/` — 3D Hero (Heart + DNA helix + particles + static WebGL fallback), Body Anatomy Guide, Scroll Storytelling chapter, Hospital Floor Plan, Pharmacy Preview, Appointment Desk, FAQs
-- `/about` — Mission, vision, quality & privacy philosophy, infrastructure highlights
-- `/departments` & `/departments/[slug]` — 13 configurable medical departments with filters & direct booking
-- `/doctors` & `/doctors/[slug]` — Specialist directory with search, filter, sort, pagination & 3D tilt cards
-- `/facilities` — Critical care, imaging, lab, inpatient, emergency, pharmacy, accessibility + interactive floor plan
-- `/appointments` — Appointment enquiry desk (`pending_review`), duplicate guard, POST status/reschedule/cancel lookup
-- `/pharmacy` — Searchable medicine & composition catalogue, Maharashtra State FDA disclosure readiness, PTR/PTC approval gating, printable counter QR poster
-- `/contact` — Location, phone/WhatsApp/email, emergency strip, map embed, validated enquiry form
-- `/privacy` — Privacy, consent separation, retention notes, AI safety boundary
-- `/admin` — Server-enforced RBAC Admin Dashboard (Overview, Appointments, Enquiries, Doctors, Departments, Pharmacy, Rate Versions, FAQs, Settings, Audit Logs)
-- **Floating `XALVERIQ Care AI`** — Safety-guarded navigation assistant (refuses diagnosis/prescribing/report interpretation, escalates emergencies to `108 / 112`). Supports live `GEMINI_API_KEY` or clearly labelled Demo Mode.
-- **Multilingual (`EN` / `हिन्दी` / `मराठी`)** + **Reduce Motion** toggle.
+- **Futuristic 3D Hero:** Interactive medical-glass Heart, rotating DNA double helix, orbital rings, hardware-scaled particles, mouse parallax, scroll drift, pause-on-hidden, and static image fallback.
+- **Multilingual (`EN` / `हिन्दी` / `मराठी`):** `333` matched localization keys (`src/locales/{en,hi,mr}.json`) with `Noto Sans Devanagari` + `Mukta` typography and automated parity tests.
+- **Departments & Interactive Body Guide:** 13 configurable specialities paired with educational body-region navigation (non-diagnostic).
+- **Doctors Directory:** Search, filter, sort, pagination, 3D tilt cards, and **6 unique WebP Indian doctor portraits** (`public/images/doctors/`) with automated duplicate-image checks.
+- **Appointment Enquiry Desk:** Zod-validated requests (`pending_review`), duplicate idempotency blocking, honeypot spam trap, and privacy-preserving `POST` status/reschedule/cancel lookup.
+- **Integrated Pharmacy Discovery:** Search by medicine/composition/strength, category & stock filters, Maharashtra State FDA disclosure readiness (`Form 20/21`, MSPC registration, PTR/PTC approval gating), and printable/downloadable QR counter poster.
+- **XALVERIQ Care AI:** Navigation assistant with hard-coded prompt-injection resistance, secret-output redaction, medical diagnosis/dosage refusal, and emergency escalation (`108 / 112`). Supports live `GEMINI_API_KEY` or Guided Navigation Mode.
+- **RBAC Admin Dashboard (`/admin`):** 6 server-enforced roles (`super_admin`, `hospital_admin`, `receptionist`, `content_editor`, `department_manager`, `rate_approver`), account lockout, timing-safe anti-enumeration login, `HttpOnly` HMAC cookies, and audit logging.
 
 ---
 
-## Local Development
+## Actual Technology Stack
+
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Frontend Framework | Next.js `15.5.31` (App Router) | SSR, routing, API routes, image optimization, middleware |
+| UI Library | React `19.1.0` | Component architecture and client interactivity |
+| Language | TypeScript `5.8.3` | Strict compile-time typing |
+| Styling | Tailwind CSS `4.1.6` + PostCSS | Responsive design system and Devanagari typography rules |
+| 3D Graphics | Three.js `0.175`, React Three Fiber `9.1`, Drei `10.0` | Interactive 3D heart, DNA helix, and particle scene |
+| Animation & Scroll | GSAP `3.12` (`ScrollTrigger`), Lenis `1.3` | Smooth scrolling & scroll storytelling chapter |
+| Validation | Zod `3.24` | Client/server input & schema validation with size caps |
+| Auth & Crypto | Node.js `crypto` (`scryptSync`, `timingSafeEqual`, HMAC-SHA256) | Password hashing, signed `HttpOnly` session cookies, idempotency |
+| QR Generation | `qrcode` `1.5` | Printable & downloadable counter QR poster |
+| Local Store / Prod DB | Atomic JSON (`src/lib/db.ts`) + Supabase PostgreSQL schema (`supabase/schema.sql`) | Local persistence + production RLS SQL schema |
+| AI Integration | Google Gemini REST API (`gemini-2.0-flash`, optional) | Approved-knowledge hospital navigation |
+| Testing | Playwright `1.66.1` (`chromium-1260`) | E2E, i18n parity, responsive, image uniqueness & security regression |
+| Hosting & CI/CD | GitHub + Vercel | Automatic production deployments from `main` |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U[Website Visitors]
+    M[Mobile & Desktop Browsers]
+    V[Vercel CDN & Edge Middleware]
+    W[Next.js 15 App Router UI]
+    AUTH[HMAC Cookie Auth & RBAC]
+    API[Validated API Routes]
+    DB[(Local JSON Store / Supabase PostgreSQL Schema)]
+    AI[Care AI Guardrail Engine + Optional Gemini API]
+    LOG[Structured Redacted Security Logger + Audit Trail]
+
+    U --> V
+    M --> V
+    V --> W
+    W --> AUTH
+    AUTH --> API
+    API --> DB
+    API --> AI
+    API --> LOG
+```
+
+## Application Workflow
+
+```mermaid
+flowchart LR
+    A[Visitor] --> B[Website EN / HI / MR]
+    B --> C[Department & Facility Discovery]
+    C --> D[Doctor Directory]
+    D --> E[Appointment Enquiry Form]
+    E --> F[Server Zod + Byte Limit Validation]
+    F --> G[Idempotency & Rate Limit Check]
+    G --> H[(Database: pending_review)]
+    H --> I[Reference Number Receipt]
+    I --> J[Admin Reception Review & Confirmation]
+```
+
+## Security Architecture
+
+```mermaid
+flowchart TD
+    A[Incoming Request]
+    B[HTTPS + CSP + HSTS + Security Headers]
+    C[Middleware Method Check & X-Request-Id]
+    D[Origin Check + Rate Limiting + Byte Limits]
+    E[Zod Validation & Honeypot]
+    F[HMAC Session Authentication]
+    G[Server-side RBAC Deny-by-Default]
+    H[Database RLS Schema / Server Policy]
+    I[Safe JSON Response]
+    J[Redacted Logs & Audit Trail]
+    K[401 / 403 / 413 / 429 Block]
+
+    A --> B --> C --> D
+    D -->|Allowed| E
+    D -->|Suspicious| K
+    E --> F --> G --> H --> I
+    F --> J
+    G --> J
+    K --> J
+```
+
+## Deployment Pipeline
+
+```mermaid
+flowchart LR
+    D[Developer] --> G[GitHub main]
+    G --> S[Audit, Typecheck & Security Tests]
+    S --> B[Next.js Production Build]
+    B --> VP[Vercel Build & Deploy]
+    VP --> QA[Live Route, Mobile & API Verification]
+    QA --> P[Production Ready]
+```
+
+---
+
+## Security Implementation Matrix
+
+| Security Control | Implemented | Tested | Documentation |
+| --- | --- | --- | --- |
+| Authentication (scrypt, lockout, anti-enumeration, HMAC cookie) | YES (MFA: PLANNED) | YES | [AUTHENTICATION.md](./docs/security/AUTHENTICATION.md) |
+| Authorization (6-role server RBAC, deny-by-default) | YES | YES | [AUTHORIZATION.md](./docs/security/AUTHORIZATION.md) |
+| Database RLS | SQL schema ready (`supabase/schema.sql`); local JSON uses server-side checks | PARTIAL | [DATABASE_SECURITY.md](./docs/security/DATABASE_SECURITY.md) |
+| API protection (Zod, byte limits, rate limits, CSRF origin, safe paths) | YES | YES | [API_SECURITY.md](./docs/security/API_SECURITY.md) |
+| File upload security | N/A (no public file uploads in MVP) | N/A | [FILE_UPLOAD_SECURITY.md](./docs/security/FILE_UPLOAD_SECURITY.md) |
+| AI protection (prompt injection block, medical refusal, output redaction) | YES | YES | [AI_SECURITY.md](./docs/security/AI_SECURITY.md) |
+| Security headers (CSP, HSTS, XFO, XCTO, COOP, CORP, Referrer, Permissions) | YES | YES | [SECURITY_HEADERS.md](./docs/security/SECURITY_HEADERS.md) |
+| Monitoring & redacted audit logging | YES (external SIEM/alerting: PLANNED) | YES | [MONITORING.md](./docs/operations/MONITORING.md) |
+| Backup & recovery | DOCUMENTED (Supabase automated backups: PLANNED) | NO | [BACKUP_AND_RECOVERY.md](./docs/security/BACKUP_AND_RECOVERY.md) |
+
+---
+
+## Quick Start
 
 ```bash
 npm install
@@ -45,50 +146,22 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`.
-
-### Quality & Verification Commands
+### Verification Commands
 
 ```bash
 npm run typecheck
 npm run build
 npm run test:e2e
+npx playwright test tests/security/security.spec.ts
 ```
 
 ---
 
-## Environment Variables
+## Documentation Index
 
-See [`.env.example`](./.env.example) for the full template:
-
-| Variable | Scope | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL for metadata, sitemap & robots |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Public | WhatsApp enquiry target digits |
-| `NEXT_PUBLIC_HOSPITAL_PHONE` | Public | Display phone number |
-| `NEXT_PUBLIC_HOSPITAL_EMAIL` | Public | Public contact email |
-| `NEXT_PUBLIC_DEMO_MODE` | Public | Set `false` in production to hide demo notices |
-| `SESSION_SECRET` | Server secret | 32+ byte random string for HMAC cookie signing |
-| `GEMINI_API_KEY` | Server secret | Optional; enables live Care AI grounded in approved hospital data |
-| `NEXT_PUBLIC_SUPABASE_URL` | Public | Optional Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Optional Supabase publishable anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server secret | Optional Supabase service role key |
-| `ADMIN_BOOTSTRAP_EMAIL` | Server secret | Override initial Super Admin email |
-| `ADMIN_BOOTSTRAP_PASSWORD` | Server secret | Override initial Super Admin password |
-
----
-
-## Production Database Schema (Supabase / PostgreSQL)
-
-Apply [`supabase/schema.sql`](./supabase/schema.sql) to provision all tables (`branches`, `hospital_settings`, `admin_users`, `departments`, `doctors`, `facilities`, `pharmacy_medicines`, `service_rate_versions`, `appointments`, `enquiries`, `faqs`, `audit_logs`), RBAC enums, indexes, and Row Level Security (RLS) policies.
-
-> **Note on Serverless Hosting (Vercel):** Without Supabase/PostgreSQL connected, the local server-side JSON store (`data/xalveriq-db.json`) falls back to ephemeral in-memory state on read-only serverless filesystems. Connect Supabase/PostgreSQL before handling real hospital submissions in production.
-
----
-
-## Deploying to Vercel
-
-1. Push to GitHub (`main` branch).
-2. Import the repository in Vercel (framework auto-detected: **Next.js**).
-3. Configure environment variables (`SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_DEMO_MODE=false`, `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`, and optional `GEMINI_API_KEY` / Supabase vars).
-4. Deploy and verify live routes, forms, Care AI guardrails, and responsive layouts.
+- **Root Governance:** [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) · [`CHANGELOG.md`](./CHANGELOG.md) · [`LICENSE`](./LICENSE)
+- **Architecture:** [`docs/architecture/`](./docs/architecture/SYSTEM_ARCHITECTURE.md)
+- **Security:** [`docs/security/`](./docs/security/SECURITY_OVERVIEW.md)
+- **Deployment:** [`docs/deployment/`](./docs/deployment/VERCEL_DEPLOYMENT.md)
+- **Testing:** [`docs/testing/`](./docs/testing/SECURITY_TESTING.md)
+- **Operations:** [`docs/operations/`](./docs/operations/MONITORING.md)

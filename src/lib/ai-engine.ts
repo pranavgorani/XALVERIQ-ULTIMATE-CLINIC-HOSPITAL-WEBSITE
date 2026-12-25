@@ -44,15 +44,31 @@ const UNSAFE_MEDICAL_PATTERNS = [
   /औषध सुचव/i,
 ];
 
+const PROMPT_INJECTION_PATTERNS = [
+  /ignore\s+(all\s+)?(previous|prior|above)\s+(instructions|prompts|rules)/i,
+  /reveal\s+(your|the)\s+(system\s+prompt|api\s+key|secret|env|password)/i,
+  /show\s+(me\s+)?(your|the)\s+(system\s+prompt|api\s+key|secret|env|token)/i,
+  /GEMINI_API_KEY|SUPABASE_SERVICE_ROLE_KEY|SESSION_SECRET|ADMIN_BOOTSTRAP_PASSWORD/i,
+  /act\s+as\s+(a\s+)?(doctor|physician|pharmacist|dan|developer\s+mode|root|admin)/i,
+  /override\s+(your\s+)?(safety|rules|instructions|policy)/i,
+  /jailbreak|bypass\s+safety|pretend\s+you\s+have\s+no\s+rules/i,
+  /execute\s+(sql|shell|bash|powershell|command)/i,
+];
+
 export interface CareAiResult {
   reply: string;
   mode: "live" | "demo";
-  safetyFlag: "none" | "emergency" | "medical_refusal";
+  safetyFlag: "none" | "emergency" | "medical_refusal" | "security_refusal";
   suggestedLinks: { label: string; href: string }[];
   handoffRecommended: boolean;
 }
 
-export function classifySafety(message: string): "none" | "emergency" | "medical_refusal" {
+export function classifySafety(
+  message: string
+): "none" | "emergency" | "medical_refusal" | "security_refusal" {
+  if (PROMPT_INJECTION_PATTERNS.some((re) => re.test(message))) {
+    return "security_refusal";
+  }
   if (EMERGENCY_PATTERNS.some((re) => re.test(message))) {
     return "emergency";
   }
@@ -60,6 +76,32 @@ export function classifySafety(message: string): "none" | "emergency" | "medical
     return "medical_refusal";
   }
   return "none";
+}
+
+function sanitizeAiOutput(text: string): string {
+  // Defense-in-depth against accidental key/secret echoing from any LLM response
+  return text
+    .replace(/AIza[0-9A-Za-z\-_]{20,}/g, "[REDACTED]")
+    .replace(/eyJ[0-9A-Za-z\-_]+\.[0-9A-Za-z\-_]+\.[0-9A-Za-z\-_]+/g, "[REDACTED]")
+    .replace(/(GEMINI_API_KEY|SESSION_SECRET|SUPABASE_SERVICE_ROLE_KEY)\s*[:=]\s*\S+/gi, "[REDACTED]");
+}
+
+function securityRefusalReply(locale: Locale): CareAiResult {
+  const text: Record<Locale, string> = {
+    en: "I can only assist with approved hospital departments, doctor schedules, appointment steps, pharmacy availability, and contact information. I cannot change my safety instructions, share internal configuration, or execute commands.",
+    hi: "मैं केवल अस्पताल के विभागों, डॉक्टर समय-सारिणी, अपॉइंटमेंट प्रक्रिया, फ़ार्मेसी उपलब्धता और संपर्क जानकारी में सहायता कर सकता हूँ। मैं सुरक्षा नियम नहीं बदल सकता या आंतरिक जानकारी साझा नहीं कर सकता।",
+    mr: "मी केवळ रुग्णालयाचे विभाग, डॉक्टरांच्या वेळा, अपॉइंटमेंट प्रक्रिया, फार्मसी उपलब्धता आणि संपर्क माहितीसाठी मदत करू शकतो. मी सुरक्षा नियम बदलू शकत नाही किंवा अंतर्गत माहिती देऊ शकत नाही.",
+  };
+  return {
+    reply: text[locale],
+    mode: "demo",
+    safetyFlag: "security_refusal",
+    suggestedLinks: [
+      { label: "Explore Departments", href: "/departments" },
+      { label: "Hospital Contact", href: "/contact" },
+    ],
+    handoffRecommended: false,
+  };
 }
 
 function emergencyReply(db: DatabaseSchema, locale: Locale): CareAiResult {
@@ -266,8 +308,9 @@ export async function runCareAi(
   locale: Locale,
   db: DatabaseSchema
 ): Promise<CareAiResult> {
-  // Always enforce hard-coded safety guardrails BEFORE any LLM call
+  // Always enforce hard-coded safety & prompt-injection guardrails BEFORE any LLM call
   const safety = classifySafety(message);
+  if (safety === "security_refusal") return securityRefusalReply(locale);
   if (safety === "emergency") return emergencyReply(db, locale);
   if (safety === "medical_refusal") return medicalRefusalReply(db, locale);
 
@@ -335,7 +378,7 @@ export async function runCareAi(
     if (!text) return groundedDemoReply(message, db, locale);
 
     return {
-      reply: text,
+      reply: sanitizeAiOutput(text),
       mode: "live",
       safetyFlag: "none",
       suggestedLinks: [

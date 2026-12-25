@@ -5,6 +5,8 @@ import {
   getSessionFromRequest,
   hasPermission,
   isSameOriginRequest,
+  isSafeLocalAssetPath,
+  readJsonWithLimit,
   sanitizePlainText,
 } from "@/lib/security";
 import { doctorUpsertSchema } from "@/lib/validators";
@@ -27,14 +29,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Forbidden for your role." }, { status: 403 });
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
-  }
+  const parsedBody = await readJsonWithLimit(req, 65_536);
+  if (!parsedBody.ok) return parsedBody.response;
 
-  const parsed = doctorUpsertSchema.safeParse(body);
+  const parsed = doctorUpsertSchema.safeParse(parsedBody.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Validation failed.", fieldErrors: parsed.error.flatten().fieldErrors },
@@ -67,7 +65,7 @@ export async function POST(req: NextRequest) {
         availableDays: data.availableDays,
         consultationFeeInr: data.consultationFeeInr,
         feeApproved: data.feeApproved,
-        photoUrl: data.photoUrl.startsWith("/") ? data.photoUrl : "/images/doctors/doctor-arjun.webp",
+        photoUrl: isSafeLocalAssetPath(data.photoUrl) ? data.photoUrl : "/images/doctors/doctor-arjun.webp",
         isDemoProfile: data.isDemoProfile,
         isPublished: data.isPublished,
       };

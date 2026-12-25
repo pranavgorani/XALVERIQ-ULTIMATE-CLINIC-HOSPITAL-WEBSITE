@@ -76,12 +76,14 @@ type TabId =
 export function AdminClient({
   isDemoMode,
   demoHint,
+  initialAuthenticated = false,
 }: {
   isDemoMode: boolean;
   demoHint: { accounts: string[]; note: string } | null;
+  initialAuthenticated?: boolean;
 }) {
   const [data, setData] = useState<AdminOverview | null>(null);
-  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [checkingAuth, setCheckingAuth] = useState(initialAuthenticated);
   const [tab, setTab] = useState<TabId>("overview");
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
 
@@ -129,8 +131,10 @@ export function AdminClient({
   }, []);
 
   useEffect(() => {
-    loadOverview();
-  }, [loadOverview]);
+    if (initialAuthenticated) {
+      loadOverview();
+    }
+  }, [initialAuthenticated, loadOverview]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -7,6 +7,7 @@ import {
   isSameOriginRequest,
   makeIdempotencyHash,
   makeReferenceNumber,
+  readJsonWithLimit,
   sanitizePlainText,
 } from "@/lib/security";
 import { enquiryCreateSchema } from "@/lib/validators";
@@ -24,14 +25,10 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
-  }
+  const parsedBody = await readJsonWithLimit(req, 16_384);
+  if (!parsedBody.ok) return parsedBody.response;
 
-  const parsed = enquiryCreateSchema.safeParse(body);
+  const parsed = enquiryCreateSchema.safeParse(parsedBody.data);
   if (!parsed.success) {
     return NextResponse.json(
       {
