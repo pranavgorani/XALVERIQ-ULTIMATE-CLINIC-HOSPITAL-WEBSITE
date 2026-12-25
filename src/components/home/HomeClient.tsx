@@ -12,7 +12,6 @@ import {
   ChevronDown,
   Clock,
   HeartHandshake,
-  Mail,
   MapPin,
   Phone,
   Pill,
@@ -768,17 +767,21 @@ export function HomeClient({ data }: { data: HomeData }) {
             </div>
           </div>
           <div className="rounded-3xl bg-medical-grey border border-slate-200 p-6 flex items-start gap-4">
-            <Mail className="w-6 h-6 text-electric-500 shrink-0 mt-0.5" />
+            <Phone className="w-6 h-6 text-electric-500 shrink-0 mt-0.5" />
             <div>
               <h3 className="font-display font-bold text-navy-900">Direct Desk</h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 <a href={`tel:${data.settings.primaryPhone.replace(/\s/g, "")}`} className="hover:text-teal-700 font-medium">
                   {data.settings.primaryPhone}
                 </a>
-                <br />
-                <a href={`mailto:${data.settings.email}`} className="hover:text-teal-700 break-all">
-                  {data.settings.email}
-                </a>
+                {data.settings.email && (
+                  <>
+                    <br />
+                    <a href={`mailto:${data.settings.email}`} className="hover:text-teal-700 break-all">
+                      {data.settings.email}
+                    </a>
+                  </>
+                )}
               </p>
               <Link href="/contact" className="mt-2 inline-block text-xs font-semibold text-teal-700 hover:underline">
                 Send Enquiry →

@@ -42,7 +42,7 @@ export async function PATCH(req: NextRequest) {
       primaryPhone: sanitizePlainText(data.primaryPhone),
       emergencyPhone: sanitizePlainText(data.emergencyPhone),
       whatsappNumber: sanitizePlainText(data.whatsappNumber.replace(/\D/g, "")),
-      email: sanitizePlainText(data.email),
+      email: sanitizePlainText(data.email || ""),
       address: sanitizePlainText(data.address),
       cityState: sanitizePlainText(data.cityState),
       openingHours: sanitizePlainText(data.openingHours),

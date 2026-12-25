@@ -264,7 +264,7 @@ export function PharmacyClient({
 
       {/* Disclosures & Counter QR Poster */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* UP FSDA Disclosures Framework */}
+        {/* Maharashtra State FDA Disclosures Framework */}
         <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5">
           <div className="flex items-center gap-2 text-teal-700 text-xs font-semibold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />

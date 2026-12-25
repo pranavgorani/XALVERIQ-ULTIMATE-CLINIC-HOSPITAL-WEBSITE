@@ -5,7 +5,7 @@ A modern, futuristic, accessible **Clinic & Hospital** web platform built under 
 - Main Brand Reference: https://xalveriq.vercel.app/
 - Pharmacy Discovery Reference: https://xalveriq.vercel.app/industries/pharmacy/
 
-> **Authenticity & Demo Notice:** Default records use clearly labelled illustrative demonstration data (departments, doctor profiles, pharmacy stock, UP FSDA disclosure fields, and service rates). No fabricated accreditations, unverified medical credentials, online medicine sales, or patient medical-record storage are included.
+> **Authenticity & Demo Notice:** Default records use clearly labelled illustrative demonstration data (departments, doctor profiles, pharmacy stock, Maharashtra State FDA disclosure fields, and service rates). No fabricated accreditations, unverified medical credentials, online medicine sales, or patient medical-record storage are included.
 
 ---
 
@@ -28,7 +28,7 @@ A modern, futuristic, accessible **Clinic & Hospital** web platform built under 
 - `/doctors` & `/doctors/[slug]` — Specialist directory with search, filter, sort, pagination & 3D tilt cards
 - `/facilities` — Critical care, imaging, lab, inpatient, emergency, pharmacy, accessibility + interactive floor plan
 - `/appointments` — Appointment enquiry desk (`pending_review`), duplicate guard, POST status/reschedule/cancel lookup
-- `/pharmacy` — Searchable medicine & composition catalogue, UP FSDA disclosure readiness, PTR/PTC approval gating, printable counter QR poster
+- `/pharmacy` — Searchable medicine & composition catalogue, Maharashtra State FDA disclosure readiness, PTR/PTC approval gating, printable counter QR poster
 - `/contact` — Location, phone/WhatsApp/email, emergency strip, map embed, validated enquiry form
 - `/privacy` — Privacy, consent separation, retention notes, AI safety boundary
 - `/admin` — Server-enforced RBAC Admin Dashboard (Overview, Appointments, Enquiries, Doctors, Departments, Pharmacy, Rate Versions, FAQs, Settings, Audit Logs)

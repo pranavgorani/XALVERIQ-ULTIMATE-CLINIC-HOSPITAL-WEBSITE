@@ -181,7 +181,7 @@ export const settingsUpdateSchema = z.object({
   primaryPhone: z.string().trim().min(7).max(30),
   emergencyPhone: z.string().trim().min(3).max(30),
   whatsappNumber: z.string().trim().min(7).max(20),
-  email: z.string().trim().email(),
+  email: z.string().trim().email().optional().or(z.literal("")),
   address: z.string().trim().min(5).max(240),
   cityState: z.string().trim().min(2).max(120),
   openingHours: z.string().trim().min(2).max(180),

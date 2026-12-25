@@ -178,7 +178,7 @@ function groundedDemoReply(message: string, db: DatabaseSchema, locale: Locale):
     q.includes("फार्मसी")
   ) {
     return {
-      reply: `Our integrated **Pharmacy Discovery** page lets visitors search published medicines by name or active composition, filter categories, check last-reviewed stock status, and view UP FSDA disclosure fields (drug licence, registered pharmacist, and PTR/PTC hospital pricing framework).\n\nNote: Online purchasing, prescription uploads, and dosage advice are intentionally not offered on this platform.`,
+      reply: `Our integrated **Pharmacy Discovery** page lets visitors search published medicines by name or active composition, filter categories, check last-reviewed stock status, and view Maharashtra State FDA disclosure fields (Form 20/21 drug licence, registered pharmacist, and PTR/PTC hospital pricing framework).\n\nNote: Online purchasing, prescription uploads, and dosage advice are intentionally not offered on this platform.`,
       mode: "demo",
       safetyFlag: "none",
       suggestedLinks: [
@@ -200,8 +200,9 @@ function groundedDemoReply(message: string, db: DatabaseSchema, locale: Locale):
     q.includes("whatsapp") ||
     q.includes("संपर्क")
   ) {
+    const emailLine = db.settings.email ? `\n• **Email:** ${db.settings.email}` : "";
     return {
-      reply: `**${db.settings.hospitalName}**\n• **Address:** ${db.settings.address}, ${db.settings.cityState}\n• **Phone / WhatsApp:** ${db.settings.primaryPhone}\n• **Hours:** ${db.settings.openingHours}\n• **Email:** ${db.settings.email}`,
+      reply: `**${db.settings.hospitalName}**\n• **Address:** ${db.settings.address}, ${db.settings.cityState}\n• **Phone / WhatsApp:** ${db.settings.primaryPhone}\n• **Hours:** ${db.settings.openingHours}${emailLine}`,
       mode: "demo",
       safetyFlag: "none",
       suggestedLinks: [

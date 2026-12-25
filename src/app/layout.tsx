@@ -15,17 +15,18 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "XALVERIQ — Smart Clinic & Hospital Healthcare Experience",
-    template: "%s | XALVERIQ Healthcare",
+    default: "XALVERIQ — Maharashtra Clinic & Hospital Healthcare Experience (Demo)",
+    template: "%s | XALVERIQ Healthcare Maharashtra",
   },
   description:
-    "XALVERIQ — Smart Healthcare Websites, Patient Experience & Business Automation. Explore configurable departments, specialist schedules, appointment booking desk, integrated Pharmacy Discovery, and Care AI.",
+    "XALVERIQ — Maharashtra-focused Clinic & Hospital demo showcasing configurable departments, specialist schedules, appointment booking desk, integrated Pharmacy Discovery, multilingual EN/HI/MR support, and Care AI.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   openGraph: {
-    title: "XALVERIQ — Healthcare, Reimagined for a Smarter Tomorrow",
+    title: "XALVERIQ — Healthcare, Reimagined for Maharashtra",
     description:
-      "Modern hospital digital experience with 3D medical intelligence, appointment enquiry desk, Pharmacy Discovery, multilingual EN/HI/MR support, and Care AI.",
+      "Modern Maharashtra healthcare demo with 3D medical intelligence, appointment enquiry desk, Pharmacy Discovery, multilingual EN/HI/MR support, and Care AI.",
     type: "website",
+    locale: "en_IN",
     images: ["/images/hero-fallback.jpg"],
   },
 };

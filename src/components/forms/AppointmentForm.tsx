@@ -236,7 +236,7 @@ export function AppointmentForm({
             Submit Another Request
           </button>
           <a
-            href={`https://wa.me/919175145491?text=${encodeURIComponent(
+            href={`https://wa.me/919876543210?text=${encodeURIComponent(
               `Hello, I submitted appointment request ${receipt.referenceNumber} for ${receipt.departmentName} on ${receipt.preferredDate} at ${receipt.preferredTime}. Please advise on confirmation.`
             )}`}
             target="_blank"

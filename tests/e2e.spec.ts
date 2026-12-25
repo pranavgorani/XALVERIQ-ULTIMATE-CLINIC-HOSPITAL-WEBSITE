@@ -54,6 +54,20 @@ test.describe("XALVERIQ Clinic & Hospital E2E Suite", () => {
     await expect(page.getByRole("link", { name: /Request Appointment/i })).toBeVisible();
   });
 
+  test("Maharashtra contact details, tel, WhatsApp, and hidden email are consistent", async ({ page }) => {
+    await page.goto("/contact");
+    const html = await page.content();
+    expect(html).not.toContain("Lucknow");
+    expect(html).not.toContain("Uttar Pradesh");
+    expect(html).not.toContain("9175145491");
+    expect(html).not.toContain("care@xalveriq-hospital.example");
+    expect(html).toContain("+91 98765 43210");
+    expect(html).toContain("tel:+919876543210");
+    expect(html).toContain("https://wa.me/919876543210");
+    expect(html).toContain("Maharashtra");
+    await expect(page.getByRole("heading", { name: "Email", exact: true })).toHaveCount(0);
+  });
+
   test("Pharmacy catalogue searches by composition and displays QR poster", async ({ page }) => {
     await page.goto("/pharmacy");
     await expect(page.getByText("Scan to Check Medicine Availability")).toBeVisible();

@@ -69,18 +69,20 @@ export default async function ContactPage() {
                 </a>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Mail className="w-5 h-5 text-electric-500 mt-0.5 shrink-0" />
-              <div>
-                <h2 className="font-display font-bold text-navy-900 text-sm">Email</h2>
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="text-sm text-slate-700 hover:text-teal-700 break-all"
-                >
-                  {settings.email}
-                </a>
+            {settings.email && (
+              <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-electric-500 mt-0.5 shrink-0" />
+                <div>
+                  <h2 className="font-display font-bold text-navy-900 text-sm">Email</h2>
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="text-sm text-slate-700 hover:text-teal-700 break-all"
+                  >
+                    {settings.email}
+                  </a>
+                </div>
               </div>
-            </div>
+            )}
             <div className="flex items-start gap-3">
               <Clock className="w-5 h-5 text-violet-500 mt-0.5 shrink-0" />
               <div>

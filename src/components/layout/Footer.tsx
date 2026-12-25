@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, Phone, ShieldAlert, Sparkles } from "lucide-react";
+import { MapPin, Phone, ShieldAlert, Sparkles } from "lucide-react";
 import { XalveriqLogo } from "@/components/brand/XalveriqLogo";
 import { useApp } from "@/components/providers/AppProviders";
 
 export function Footer() {
   const { t, reduceMotion, toggleReduceMotion } = useApp();
+  const configuredEmail = process.env.NEXT_PUBLIC_HOSPITAL_EMAIL?.trim() || "";
 
   return (
     <footer className="bg-navy-900 text-slate-200 border-t border-white/10 no-print">
@@ -75,25 +76,34 @@ export function Footer() {
           </h3>
           <ul className="space-y-3 text-sm text-slate-300">
             <li className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-              <span>Plot 12, Healthcare Corridor (Demo), Lucknow, UP 226001</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Maharashtra,+India"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Maharashtra location on Google Maps"
+                className="flex items-start gap-2.5 hover:text-cyan-400 transition-colors"
+              >
+                <MapPin className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                <span>Maharashtra, India (Exact address pending confirmation)</span>
+              </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
-              <a href="tel:+919175145491" className="hover:text-cyan-400 transition-colors">
-                +91 91751 45491
+              <a href="tel:+919876543210" className="hover:text-cyan-400 transition-colors">
+                +91 98765 43210
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
-              <a href="mailto:care@xalveriq-hospital.example" className="hover:text-cyan-400 transition-colors break-all">
-                care@xalveriq-hospital.example
-              </a>
-            </li>
+            {configuredEmail && (
+              <li className="flex items-center gap-2.5">
+                <a href={`mailto:${configuredEmail}`} className="hover:text-cyan-400 transition-colors break-all">
+                  {configuredEmail}
+                </a>
+              </li>
+            )}
           </ul>
           <div className="mt-4 flex flex-wrap gap-2">
             <a
-              href="https://wa.me/919175145491?text=Hi%20Xalveriq%2C%20I%20would%20like%20to%20enquire%20about%20your%20Clinic%20%26%20Hospital%20platform."
+              href="https://wa.me/919876543210?text=Hi%20Xalveriq%2C%20I%20would%20like%20to%20enquire%20about%20the%20Maharashtra%20Clinic%20%26%20Hospital%20demo."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/40 px-3 py-1.5 text-xs font-semibold text-teal-200 hover:bg-teal-500/30 transition-colors"

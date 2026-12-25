@@ -107,7 +107,7 @@ export function CareAiWidget() {
             role: "assistant",
             content:
               data.error ||
-              "Care AI is temporarily unavailable. Please contact hospital reception directly at +91 91751 45491.",
+              "Care AI is temporarily unavailable. Please contact hospital reception directly at +91 98765 43210.",
             suggestedLinks: [{ label: "Contact Reception", href: "/contact" }],
           },
         ]);
@@ -132,7 +132,7 @@ export function CareAiWidget() {
           id: `e-${Date.now()}`,
           role: "assistant",
           content:
-            "Unable to reach Care AI right now. You can call reception directly at **+91 91751 45491** or open the Contact page.",
+            "Unable to reach Care AI right now. You can call reception directly at **+91 98765 43210** or open the Contact page.",
           suggestedLinks: [{ label: "Open Contact", href: "/contact" }],
         },
       ]);
@@ -301,11 +301,11 @@ export function CareAiWidget() {
           </form>
           <div className="px-3 pb-2.5 bg-white flex items-center justify-between text-[11px] text-slate-500">
             <a
-              href="tel:+919175145491"
+              href="tel:+919876543210"
               className="inline-flex items-center gap-1 hover:text-teal-700 font-medium"
             >
               <Phone className="w-3 h-3" />
-              Human handoff: +91 91751 45491
+              Human handoff: +91 98765 43210
             </a>
             <Link href="/appointments" className="text-teal-700 font-semibold hover:underline">
               Book Slot

@@ -116,7 +116,7 @@ export const TRANSLATIONS: Record<Locale, TranslationPack> = {
         "Calm, spotless, future-ready clinical spaces combining smart monitoring with patient-first comfort.",
       pharmacyTitle: "Integrated Pharmacy Discovery",
       pharmacySub:
-        "Searchable published medicine availability, composition lookup, UP FSDA disclosure readiness, and printable counter QR codes.",
+        "Searchable published medicine availability, composition lookup, Maharashtra State FDA disclosure readiness, and printable counter QR codes.",
       appointmentTitle: "Appointment Enquiry Desk",
       appointmentSub:
         "Submit your preferred department, specialist, date, and time. Reception reviews every request before confirmation.",
