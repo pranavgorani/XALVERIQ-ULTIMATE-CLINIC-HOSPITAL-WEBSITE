@@ -33,7 +33,7 @@ export function DoctorTiltCard({ doctor }: { doctor: Doctor }) {
     >
       <div className="relative aspect-[4/3] bg-navy-900 overflow-hidden">
         <Image
-          src={doctor.photoUrl || "/images/doctor-cardiology.jpg"}
+          src={doctor.photoUrl || "/images/doctors/doctor-arjun.webp"}
           alt={doctor.fullName}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

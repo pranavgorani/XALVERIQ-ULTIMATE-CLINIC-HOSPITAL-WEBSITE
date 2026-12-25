@@ -106,7 +106,7 @@ export const doctorUpsertSchema = z.object({
   availableDays: z.array(z.string()).min(1).default(["Mon", "Tue", "Wed", "Thu", "Fri"]),
   consultationFeeInr: z.number().min(0).max(100000).nullable().default(null),
   feeApproved: z.boolean().default(false),
-  photoUrl: z.string().trim().default("/images/doctor-cardiology.jpg"),
+  photoUrl: z.string().trim().default("/images/doctors/doctor-arjun.webp"),
   isDemoProfile: z.boolean().default(true),
   isPublished: z.boolean().default(true),
 });

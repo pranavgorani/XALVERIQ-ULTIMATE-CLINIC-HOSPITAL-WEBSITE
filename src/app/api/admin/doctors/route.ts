@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
         availableDays: data.availableDays,
         consultationFeeInr: data.consultationFeeInr,
         feeApproved: data.feeApproved,
-        photoUrl: data.photoUrl.startsWith("/") ? data.photoUrl : "/images/doctor-cardiology.jpg",
+        photoUrl: data.photoUrl.startsWith("/") ? data.photoUrl : "/images/doctors/doctor-arjun.webp",
         isDemoProfile: data.isDemoProfile,
         isPublished: data.isPublished,
       };
@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
       availableDays: data.availableDays,
       consultationFeeInr: data.consultationFeeInr,
       feeApproved: data.feeApproved,
-      photoUrl: data.photoUrl.startsWith("/") ? data.photoUrl : "/images/doctor-cardiology.jpg",
+      photoUrl: data.photoUrl.startsWith("/") ? data.photoUrl : "/images/doctors/doctor-arjun.webp",
       isDemoProfile: data.isDemoProfile,
       isPublished: data.isPublished,
     };

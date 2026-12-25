@@ -26,7 +26,7 @@ const CHAPTERS: {
 }[] = [
   { id: "hospital", step: "01", image: "/images/hospital-exterior.jpg", href: "/about", Icon: Building2 },
   { id: "departments", step: "02", image: "/images/facility-radiology.jpg", href: "/departments", Icon: Stethoscope },
-  { id: "doctors", step: "03", image: "/images/doctor-neurology.jpg", href: "/doctors", Icon: Users },
+  { id: "doctors", step: "03", image: "/images/doctors/doctor-meera.webp", href: "/doctors", Icon: Users },
   { id: "facilities", step: "04", image: "/images/facility-lab.jpg", href: "/facilities", Icon: Microscope },
   { id: "appointment", step: "05", image: "/images/hero-fallback.jpg", href: "/appointments", Icon: CalendarCheck },
 ];

@@ -48,6 +48,36 @@ test.describe("XALVERIQ Clinic & Hospital E2E Suite", () => {
     await expect(page.getByRole("heading", { name: "Cardiology", exact: true })).toBeVisible();
   });
 
+  test("Every doctor profile uses a unique portrait image and loads cleanly", async ({ page }) => {
+    await page.goto("/doctors", { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(800);
+    await page.evaluate(async () => {
+      window.scrollTo(0, document.body.scrollHeight);
+      await new Promise((r) => setTimeout(r, 400));
+      window.scrollTo(0, 0);
+    });
+    await page.waitForTimeout(500);
+    const imgInfos = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("main img")).map((img) => {
+        const el = img as HTMLImageElement;
+        return {
+          alt: el.alt,
+          src: el.getAttribute("src") || "",
+          loaded: el.complete && el.naturalWidth > 0,
+        };
+      })
+    );
+    expect(imgInfos.length).toBeGreaterThanOrEqual(6);
+    const uniqueSrcs = new Set(imgInfos.map((i) => i.src));
+    expect(uniqueSrcs.size, "Every doctor must have a unique image path").toBe(imgInfos.length);
+    for (const info of imgInfos) {
+      expect(info.loaded, `Image failed to load for ${info.alt}`).toBe(true);
+    }
+    if (page.viewportSize()?.width === 1440) {
+      await page.screenshot({ path: "test-results/doctors-grid.png", fullPage: true });
+    }
+  });
+
   test("Doctors search, filter, and profile page work", async ({ page }) => {
     await page.goto("/doctors");
     await page.getByLabel("Search doctors").fill("Meera");
